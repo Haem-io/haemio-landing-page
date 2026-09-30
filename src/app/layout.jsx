@@ -1,4 +1,6 @@
+import './brand.css';
 import './globals.css';
+import { BrandLogo } from '../components/BrandLogo';
 import Link from 'next/link';
 import CookieBanner from '../components/CookieBanner';
 import ConsentAnalytics from '../components/ConsentAnalytics';
@@ -51,9 +53,10 @@ export const metadata = {
   },
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: 'any', type: 'image/x-icon' },
-      { url: '/favicon.svg', type: 'image/svg+xml' }
-    ]
+      { url: '/favicon.ico?v=helix-1', sizes: '16x16 32x32 48x48', type: 'image/x-icon' },
+      { url: '/favicon.svg?v=helix-1', sizes: 'any', type: 'image/svg+xml' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png?v=helix-1', sizes: '180x180', type: 'image/png' }],
   }
 };
 
@@ -61,11 +64,12 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
+        <a href="#main-content" className="site-skip-link">Skip to main content</a>
         <header className="site-header">
           <div className="header-inner">
             <div className="site-logo">
               <Link href="/">
-                Haem<span>.io</span>
+                <BrandLogo />
               </Link>
             </div>
             
@@ -84,7 +88,7 @@ export default function RootLayout({ children }) {
             <MobileNav />
           </div>
         </header>
-        <main>
+        <main id="main-content" tabIndex={-1}>
           {children}
         </main>
         <ConsentAnalytics />

@@ -9,7 +9,7 @@
   position: absolute;
   width: 500px;
   height: 500px;
-  background: rgba(0, 150, 136, 0.04);
+  background: rgb(20 123 99 / 0.04);
   border-radius: 50%;
   filter: blur(120px);
   top: 20%;
@@ -68,7 +68,7 @@
   background: rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(0, 150, 136, 0.1);
+  border: 1px solid rgb(20 123 99 / 0.1);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   opacity: 0;
   transform: translateY(30px);
@@ -81,8 +81,8 @@
 
 .card:hover {
   transform: translateY(-4px);
-  border-color: rgba(0, 150, 136, 0.35);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.06), 0 0 30px rgba(0, 150, 136, 0.06);
+  border-color: rgb(20 123 99 / 0.35);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.06), 0 0 30px rgb(20 123 99 / 0.06);
 }
 
 /* Gradient glow on hover */
@@ -90,7 +90,7 @@
   position: absolute;
   inset: -1px;
   border-radius: 20px;
-  background: linear-gradient(135deg, rgba(0, 150, 136, 0.15), rgba(77, 182, 172, 0.08));
+  background: linear-gradient(135deg, rgb(20 123 99 / 0.15), rgba(77, 182, 172, 0.08));
   opacity: 0;
   transition: opacity 0.3s ease;
   z-index: -1;
@@ -110,7 +110,7 @@
   align-items: center;
   justify-content: center;
   margin-bottom: 1.25rem;
-  color: #00695c;
+  color: var(--brand-primary-hover);
 }
 
 .iconFloat {

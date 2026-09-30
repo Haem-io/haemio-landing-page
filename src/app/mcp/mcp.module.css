@@ -19,7 +19,7 @@
 
 .kicker {
   margin-bottom: 0.65rem;
-  color: #00695c;
+  color: var(--brand-primary-hover);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.08em;

@@ -149,7 +149,7 @@
 .ageInput:focus {
   outline: none;
   border-color: var(--primary-color);
-  box-shadow: 0 0 0 2px rgba(0, 150, 136, 0.15);
+  box-shadow: 0 0 0 2px rgb(20 123 99 / 0.15);
 }
 
 /* ECOG toggle */
@@ -252,7 +252,7 @@
 .postcodeInput:focus {
   outline: none;
   border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(0, 150, 136, 0.1);
+  box-shadow: 0 0 0 3px rgb(20 123 99 / 0.1);
 }
 
 .postcodeBtn {
@@ -368,7 +368,7 @@
 .selectInput:focus {
   outline: none;
   border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(0, 150, 136, 0.1);
+  box-shadow: 0 0 0 3px rgb(20 123 99 / 0.1);
 }
 
 /* Profile actions */
@@ -443,7 +443,7 @@
 .searchInput:focus {
   outline: none;
   border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(0, 150, 136, 0.1);
+  box-shadow: 0 0 0 3px rgb(20 123 99 / 0.1);
 }
 
 .searchInput::placeholder {
@@ -818,7 +818,7 @@
 
 .markerRequired {
   background: #e0f2f1;
-  color: #00695c;
+  color: var(--brand-primary-hover);
 }
 
 .markerMatched {

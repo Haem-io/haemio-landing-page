@@ -46,7 +46,7 @@
 
 .badge[data-type="cml"] {
   background: #e0f2f1;
-  color: #00695c;
+  color: var(--brand-primary-hover);
   border: 1px solid #80cbc4;
 }
 

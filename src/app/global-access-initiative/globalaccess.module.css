@@ -150,7 +150,7 @@
 }
 
 .submitButton:hover {
-  background: #00897b;
+  background: var(--brand-primary);
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
@@ -457,7 +457,7 @@
   margin-bottom: 1.25rem;
   padding-left: 1rem;
   border-left: 3px solid var(--primary-color);
-  background: rgba(0, 150, 136, 0.03);
+  background: rgb(20 123 99 / 0.03);
   padding: 0.75rem 1rem;
   border-radius: 4px;
 }
@@ -532,7 +532,7 @@
 }
 
 .acceptButton:hover:not(:disabled) {
-  background: #00897b;
+  background: var(--brand-primary);
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
@@ -738,7 +738,7 @@
 }
 
 .viewButtonPrimary:hover {
-  background: #00897b;
+  background: var(--brand-primary);
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
@@ -832,7 +832,7 @@
   left: 0;
   width: 60px;
   height: 3px;
-  background: linear-gradient(90deg, var(--primary-color) 0%, #00796B 100%);
+  background: linear-gradient(90deg, var(--primary-color) 0%, var(--brand-primary-hover) 100%);
   border-radius: 2px;
 }
 
@@ -911,7 +911,7 @@
 }
 
 .teamButton:hover {
-  background: #00897b;
+  background: var(--brand-primary);
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
@@ -979,7 +979,7 @@
 
 .letterCard:hover {
   border-color: var(--primary-color);
-  box-shadow: 0 4px 12px rgba(0, 150, 136, 0.12);
+  box-shadow: 0 4px 12px rgb(20 123 99 / 0.12);
   transform: translateY(-2px);
 }
 
@@ -1015,9 +1015,9 @@
 }
 
 .letterViewButtonPrimary:hover {
-  background: #00897b;
+  background: var(--brand-primary);
   transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0, 150, 136, 0.2);
+  box-shadow: 0 4px 8px rgb(20 123 99 / 0.2);
 }
 
 /* Responsive Design */

@@ -15,7 +15,7 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 80% 60% at 20% 0%, rgba(0, 150, 136, 0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 80% 60% at 20% 0%, rgb(20 123 99 / 0.08) 0%, transparent 70%),
     radial-gradient(ellipse 60% 50% at 80% 20%, rgba(77, 182, 172, 0.06) 0%, transparent 60%),
     linear-gradient(180deg, #ffffff 0%, #f0fdfa 40%, #e0f2f1 100%);
   z-index: 0;
@@ -25,8 +25,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(0, 150, 136, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 150, 136, 0.03) 1px, transparent 1px);
+    linear-gradient(rgb(20 123 99 / 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(20 123 99 / 0.03) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse 70% 50% at 50% 40%, black 20%, transparent 70%);
   -webkit-mask-image: radial-gradient(ellipse 70% 50% at 50% 40%, black 20%, transparent 70%);
@@ -45,7 +45,7 @@
 .orb1 {
   width: 500px;
   height: 500px;
-  background: rgba(0, 150, 136, 0.10);
+  background: rgb(20 123 99 / 0.10);
   top: -120px;
   right: -60px;
   animation: floatOrb1 20s ease-in-out infinite;
@@ -89,12 +89,12 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.4rem 1rem 0.4rem 0.75rem;
-  background: rgba(0, 150, 136, 0.08);
-  border: 1px solid rgba(0, 150, 136, 0.15);
+  background: rgb(20 123 99 / 0.08);
+  border: 1px solid rgb(20 123 99 / 0.15);
   border-radius: 100px;
   font-size: 0.82rem;
   font-weight: 600;
-  color: #00796b;
+  color: var(--brand-primary-hover);
   letter-spacing: 0.02em;
   margin-bottom: 2rem;
   text-transform: uppercase;
@@ -104,7 +104,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #009688;
+  background: var(--brand-primary);
   animation: pulse 2s ease-in-out infinite;
 }
 
@@ -131,7 +131,7 @@
   font-size: 4rem;
   font-weight: 800;
   letter-spacing: -0.03em;
-  background: linear-gradient(135deg, #009688, #00796b, #4DB6AC);
+  background: linear-gradient(135deg, var(--brand-primary), var(--brand-primary-hover), var(--brand-mark));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -158,11 +158,11 @@
   align-items: center;
   padding: 0.35rem 0.75rem;
   background: rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(0, 150, 136, 0.12);
+  border: 1px solid rgb(20 123 99 / 0.12);
   border-radius: 100px;
   font-size: 0.75rem;
   font-weight: 600;
-  color: #00695c;
+  color: var(--brand-primary-hover);
   letter-spacing: 0.06em;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -178,19 +178,19 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.9rem 1.75rem;
-  background: linear-gradient(135deg, #009688, #00796b);
+  background: linear-gradient(135deg, var(--brand-primary), var(--brand-primary-hover));
   color: white;
   border-radius: 12px;
   font-weight: 600;
   font-size: 0.95rem;
   text-decoration: none;
-  box-shadow: 0 8px 25px rgba(0, 150, 136, 0.25);
+  box-shadow: 0 8px 25px rgb(20 123 99 / 0.25);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .ctaPrimary:hover {
   transform: translateY(-3px);
-  box-shadow: 0 12px 35px rgba(0, 150, 136, 0.35);
+  box-shadow: 0 12px 35px rgb(20 123 99 / 0.35);
   color: white;
 }
 

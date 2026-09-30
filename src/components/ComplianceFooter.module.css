@@ -1,6 +1,6 @@
 .footer {
-  background: #edf8f4;
-  border-top: 1px solid #cfe5df;
+  background: var(--brand-sidebar);
+  border-top: 1px solid var(--brand-border);
   margin-top: auto;
 }
 

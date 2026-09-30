@@ -44,7 +44,7 @@
   color: #1e293b;
   margin-bottom: 1rem;
   font-weight: 700;
-  background: linear-gradient(135deg, var(--primary-color) 0%, #00796B 100%);
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--brand-primary-hover) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -126,7 +126,7 @@
 
 .inputCard:hover {
   transform: translateX(-4px);
-  box-shadow: 0 4px 12px rgba(0, 150, 136, 0.15);
+  box-shadow: 0 4px 12px rgb(20 123 99 / 0.15);
   border-color: var(--primary-color);
 }
 
@@ -201,14 +201,14 @@
 /* Output Cards */
 .outputCard {
   background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
-  border: 2px solid #00796B;
+  border: 2px solid var(--brand-primary-hover);
   border-radius: 8px;
   padding: 1.25rem;
 }
 
 .outputCard h4 {
   font-size: 1.0625rem;
-  color: #00796B;
+  color: var(--brand-primary-hover);
   margin-bottom: 0.75rem;
   font-weight: 700;
 }
@@ -277,7 +277,7 @@
   left: 1.5rem;
   width: 2.5rem;
   height: 2.5rem;
-  background: linear-gradient(135deg, var(--primary-color) 0%, #00796B 100%);
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--brand-primary-hover) 100%);
   color: white;
   border-radius: 50%;
   display: flex;
@@ -285,7 +285,7 @@
   justify-content: center;
   font-size: 1.25rem;
   font-weight: 700;
-  box-shadow: 0 4px 12px rgba(0, 150, 136, 0.3);
+  box-shadow: 0 4px 12px rgb(20 123 99 / 0.3);
 }
 
 .matterCard h4 {
@@ -321,19 +321,19 @@
 .tryDemoButton {
   display: inline-block;
   padding: 1rem 2.5rem;
-  background: linear-gradient(135deg, var(--primary-color) 0%, #00796B 100%);
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--brand-primary-hover) 100%);
   color: white;
   text-decoration: none;
   border-radius: 8px;
   font-weight: 700;
   font-size: 1.125rem;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(0, 150, 136, 0.3);
+  box-shadow: 0 4px 12px rgb(20 123 99 / 0.3);
 }
 
 .tryDemoButton:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 150, 136, 0.4);
+  box-shadow: 0 6px 20px rgb(20 123 99 / 0.4);
 }
 
 /* Loading */

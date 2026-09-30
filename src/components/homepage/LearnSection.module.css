@@ -37,7 +37,7 @@
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #009688;
+  color: var(--brand-primary);
   margin-bottom: 0.75rem;
 }
 
@@ -51,7 +51,7 @@
 }
 
 .titleGradient {
-  background: linear-gradient(135deg, #009688, #00796b, #4DB6AC);
+  background: linear-gradient(135deg, var(--brand-primary), var(--brand-primary-hover), var(--brand-mark));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -83,7 +83,7 @@
 }
 
 .features li svg {
-  color: #009688;
+  color: var(--brand-primary);
   flex-shrink: 0;
 }
 
@@ -92,19 +92,19 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.9rem 1.75rem;
-  background: linear-gradient(135deg, #009688, #00796b);
+  background: linear-gradient(135deg, var(--brand-primary), var(--brand-primary-hover));
   color: white;
   border-radius: 12px;
   font-weight: 600;
   font-size: 0.95rem;
   text-decoration: none;
-  box-shadow: 0 6px 20px rgba(0, 150, 136, 0.25);
+  box-shadow: 0 6px 20px rgb(20 123 99 / 0.25);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .cta:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 28px rgba(0, 150, 136, 0.35);
+  box-shadow: 0 10px 28px rgb(20 123 99 / 0.35);
   color: white;
 }
 
@@ -123,7 +123,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 12px 40px rgba(0, 150, 136, 0.25);
+  box-shadow: 0 12px 40px rgb(20 123 99 / 0.25);
 }
 
 .statGrid {
@@ -147,7 +147,7 @@
 .statNumber {
   font-size: 1.3rem;
   font-weight: 800;
-  color: #009688;
+  color: var(--brand-primary);
   letter-spacing: -0.02em;
 }
 

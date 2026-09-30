@@ -1,4 +1,5 @@
 'use client';
+import { BrandLogo } from "./BrandLogo";
 
 import Link from 'next/link';
 import styles from './ComplianceFooter.module.css';
@@ -66,7 +67,7 @@ export default function ComplianceFooter() {
         <div className={styles.footerGrid}>
           {/* Company Info */}
           <div className={styles.section}>
-            <h3 className={styles.sectionTitle}>Haem.io</h3>
+            <div className={styles.sectionTitle}><BrandLogo /></div>
             <p className={styles.description}>
               Clinician-facing haematology decision support using transparent WHO 2022 and ICC 2022
               criteria mapping. Outputs support professional review and do not replace clinical judgement.

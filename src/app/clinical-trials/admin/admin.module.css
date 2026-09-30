@@ -54,7 +54,7 @@
 .authInput:focus {
   outline: none;
   border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(0, 150, 136, 0.1);
+  box-shadow: 0 0 0 3px rgb(20 123 99 / 0.1);
 }
 
 .authBtn {
@@ -149,7 +149,7 @@
 .field textarea:focus {
   outline: none;
   border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(0, 150, 136, 0.1);
+  box-shadow: 0 0 0 3px rgb(20 123 99 / 0.1);
 }
 
 .field input:disabled {
@@ -381,7 +381,7 @@
 .keyForm input:focus {
   outline: none;
   border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(0, 150, 136, 0.1);
+  box-shadow: 0 0 0 3px rgb(20 123 99 / 0.1);
 }
 
 .keyCode {

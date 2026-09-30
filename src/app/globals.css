@@ -1,11 +1,11 @@
 :root {
-  --primary-color: #00897b;
-  --background-color: #ffffff;
-  --secondary-background-color: #f5f7f6;
-  --text-color: #182322;
+  --primary-color: var(--brand-primary);
+  --background-color: var(--brand-surface);
+  --secondary-background-color: var(--brand-canvas);
+  --text-color: var(--brand-ink);
   --border-radius: 8px;
-  --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  --transition: all 0.3s ease;
+  --box-shadow: var(--brand-shadow);
+  --transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
 }
 
 * {
@@ -55,7 +55,7 @@ button, .button {
 
 button:hover, .button:hover {
   opacity: 0.9;
-  transform: translateY(-2px);
+  transform: none;
 }
 
 .container {
@@ -65,7 +65,7 @@ button:hover, .button:hover {
 }
 
 .text-gradient {
-  background: linear-gradient(90deg, var(--primary-color), #4DB6AC);
+  background: linear-gradient(90deg, var(--primary-color), var(--brand-mark));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -89,19 +89,19 @@ body:has(.landing-home) .desktop-nav a {
 }
 
 body:has(.landing-home) .site-logo a {
-  color: #00897b;
+  color: var(--brand-primary);
 }
 
-body:has(.landing-home) .site-logo span {
-  color: #00897b;
+body:has(.landing-home) .site-logo .haemio-brand__name {
+  color: var(--brand-ink);
 }
 
 body:has(.landing-home) .desktop-nav a:hover {
-  color: #00695c;
+  color: var(--brand-primary-hover);
 }
 
 body:has(.landing-home) .desktop-nav .header-login {
-  background: #00897b;
+  background: var(--brand-primary);
   color: #fff;
 }
 
@@ -286,4 +286,21 @@ h1, h2, h3, h4, h5, h6 {
 p {
   margin-bottom: 1rem;
   line-height: 1.6;
+}
+
+/* Shared haem.io UI foundation, with roomier public-site composition. */
+body { font-family: var(--brand-font); line-height: 1.6; }
+button, input, select, textarea { font-family: inherit; }
+button, .button { min-height: 40px; border-radius: var(--brand-control-radius); font-size: 14px; font-weight: 500; }
+button:disabled { cursor: not-allowed; opacity: .5; }
+.site-header, body:has(.landing-home) .site-header { background: var(--brand-sidebar); border-color: var(--brand-border); }
+.site-logo a { display: inline-flex; align-items: center; }
+.site-logo .haemio-brand__name { color: var(--brand-ink); }
+.header-inner { min-height: 72px; padding-block: 14px; }
+.desktop-nav a { font-size: 14px; font-weight: 500; }
+.site-skip-link { position: fixed; left: 12px; top: 12px; z-index: 100; background: white; border-radius: 6px; padding: 8px 14px; transform: translateY(-150%); }
+.site-skip-link:focus { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }

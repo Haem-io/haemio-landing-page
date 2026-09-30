@@ -118,7 +118,7 @@
 }
 
 .submitButton:hover {
-  background: #00897b;
+  background: var(--brand-primary);
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
@@ -425,7 +425,7 @@
   margin-bottom: 1.25rem;
   padding-left: 1rem;
   border-left: 3px solid var(--primary-color);
-  background: rgba(0, 150, 136, 0.03);
+  background: rgb(20 123 99 / 0.03);
   padding: 0.75rem 1rem;
   border-radius: 4px;
 }
@@ -500,7 +500,7 @@
 }
 
 .acceptButton:hover:not(:disabled) {
-  background: #00897b;
+  background: var(--brand-primary);
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
@@ -577,7 +577,7 @@
   background: var(--primary-color);
   color: white;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 150, 136, 0.2);
+  box-shadow: 0 4px 12px rgb(20 123 99 / 0.2);
 }
 
 .documentCard {
@@ -600,14 +600,14 @@
 .featuredCard {
   background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
   border: 3px solid var(--primary-color);
-  box-shadow: 0 4px 16px rgba(0, 150, 136, 0.2);
+  box-shadow: 0 4px 16px rgb(20 123 99 / 0.2);
   position: relative;
 }
 
 .featuredCard:hover {
   transform: translateY(-6px);
-  box-shadow: 0 8px 24px rgba(0, 150, 136, 0.3);
-  border-color: #00796B;
+  box-shadow: 0 8px 24px rgb(20 123 99 / 0.3);
+  border-color: var(--brand-primary-hover);
 }
 
 .featuredCard .documentIcon {
@@ -688,7 +688,7 @@
   top: 2rem;
   right: 2rem;
   padding: 0.75rem 1.5rem;
-  background: linear-gradient(135deg, var(--primary-color) 0%, #00796B 100%);
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--brand-primary-hover) 100%);
   color: white;
   border: none;
   border-radius: 8px;
@@ -696,7 +696,7 @@
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(0, 150, 136, 0.3);
+  box-shadow: 0 4px 12px rgb(20 123 99 / 0.3);
   z-index: 10;
   overflow: hidden;
 }
@@ -727,9 +727,9 @@
 }
 
 .downloadAllButtonTopRight:hover {
-  background: linear-gradient(135deg, #00897b 0%, #00695C 100%);
+  background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary-hover) 100%);
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0, 150, 136, 0.4);
+  box-shadow: 0 6px 16px rgb(20 123 99 / 0.4);
 }
 
 .documentButtons {
@@ -764,7 +764,7 @@
 }
 
 .viewButtonPrimary:hover {
-  background: #00897b;
+  background: var(--brand-primary);
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
@@ -899,7 +899,7 @@
   left: 0;
   width: 60px;
   height: 3px;
-  background: linear-gradient(90deg, var(--primary-color) 0%, #00796B 100%);
+  background: linear-gradient(90deg, var(--primary-color) 0%, var(--brand-primary-hover) 100%);
   border-radius: 2px;
 }
 
@@ -978,7 +978,7 @@
 }
 
 .teamButton:hover {
-  background: #00897b;
+  background: var(--brand-primary);
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
@@ -1021,7 +1021,7 @@
 }
 
 .fullAccessButton:hover {
-  background: #00897b;
+  background: var(--brand-primary);
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
@@ -1239,7 +1239,7 @@
 
 .letterCard:hover {
   border-color: var(--primary-color);
-  box-shadow: 0 4px 12px rgba(0, 150, 136, 0.12);
+  box-shadow: 0 4px 12px rgb(20 123 99 / 0.12);
   transform: translateY(-2px);
 }
 
@@ -1282,9 +1282,9 @@
 }
 
 .letterViewButtonPrimary:hover {
-  background: #00897b;
+  background: var(--brand-primary);
   transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0, 150, 136, 0.2);
+  box-shadow: 0 4px 8px rgb(20 123 99 / 0.2);
 }
 
 .letterDownloadIcon {

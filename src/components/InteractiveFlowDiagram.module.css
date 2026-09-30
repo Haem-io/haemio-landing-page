@@ -8,8 +8,8 @@
   padding-top: 10px; /* Added top padding */
   background-color: white;
   border-radius: 12px;
-  box-shadow: 0 8px 30px rgba(0,0,0,0.1), 0 0 20px rgba(0, 150, 136, 0.15);
-  border: 1px solid rgba(0, 150, 136, 0.1);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.1), 0 0 20px rgb(20 123 99 / 0.15);
+  border: 1px solid rgb(20 123 99 / 0.1);
   padding: 25px 25px 330px; /* Reduced from 350px to 330px */
 }
 
@@ -21,7 +21,7 @@
   transform: translateX(-50%);
   width: 40px;
   height: 4px;
-  background-color: rgba(0, 150, 136, 0.15);
+  background-color: rgb(20 123 99 / 0.15);
   border-radius: 2px;
 }
 
@@ -29,10 +29,10 @@
   font-size: 18px;
   font-weight: 500;
   text-align: left;
-  color: #009688;
+  color: var(--brand-primary);
   margin: 0 0 20px;
   padding-bottom: 15px;
-  border-bottom: 1px solid rgba(0, 150, 136, 0.1);
+  border-bottom: 1px solid rgb(20 123 99 / 0.1);
 }
 
 .diagramHeader {
@@ -46,7 +46,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: linear-gradient(135deg, #009688 0%, #00796b 100%);
+  background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary-hover) 100%);
   color: white;
   font-size: 16px;
   font-weight: 600;
@@ -54,15 +54,15 @@
   border-radius: 8px;
   text-decoration: none;
   transition: all 0.2s ease;
-  box-shadow: 0 4px 12px rgba(0,150,136,0.3);
+  box-shadow: 0 4px 12px rgb(20 123 99 / 0.3);
   border: 2px solid transparent;
   position: relative;
   overflow: hidden;
 }
 
 .fullFlowButton:hover {
-  background: linear-gradient(135deg, #00796b 0%, #004d40 100%);
-  box-shadow: 0 6px 16px rgba(0,150,136,0.4);
+  background: linear-gradient(135deg, var(--brand-primary-hover) 0%, #004d40 100%);
+  box-shadow: 0 6px 16px rgb(20 123 99 / 0.4);
   transform: translateY(-2px);
   border-color: rgba(255,255,255,0.1);
 }
@@ -98,7 +98,7 @@
 
 .nodeRect {
   fill: white;
-  stroke: #009688;
+  stroke: var(--brand-primary);
   stroke-width: 1.5;
   filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.2));
   transition: fill 0.2s ease, stroke-width 0.2s ease, filter 0.2s ease;
@@ -156,12 +156,12 @@
 
 .activePath .connectionPath,
 .activePath .arrowPath {
-  stroke: #009688;
+  stroke: var(--brand-primary);
   stroke-width: 2.5;
 }
 
 .activePath marker polygon {
-  fill: #009688;
+  fill: var(--brand-primary);
 }
 
 /* Explanation panel styling */
@@ -172,8 +172,8 @@
   padding: 12px 20px 18px; /* Reduced from 15px 20px 25px */
   z-index: 1000;
   animation: fadeIn 0.3s ease-out;
-  border: 1px solid rgba(0, 150, 136, 0.2);
-  border-top: 4px solid #009688;
+  border: 1px solid rgb(20 123 99 / 0.2);
+  border-top: 4px solid var(--brand-primary);
 }
 
 @keyframes fadeIn {
@@ -184,12 +184,12 @@
 .explanationPanel h3 {
   margin-top: 0;
   margin-bottom: 4px; /* Reduced from 6px */
-  color: #009688;
+  color: var(--brand-primary);
   font-size: 12px;
   font-weight: 600;
   text-align: center;
   padding-bottom: 4px; /* Reduced from 6px */
-  border-bottom: 1px solid rgba(0, 150, 136, 0.1);
+  border-bottom: 1px solid rgb(20 123 99 / 0.1);
 }
 
 .subtitleText {
@@ -217,13 +217,13 @@
   padding: 8px; /* Reduced from 10px */
   border-radius: 8px;
   margin-bottom: 6px; /* Reduced from 8px */
-  border-left: 3px solid rgba(0, 150, 136, 0.3);
+  border-left: 3px solid rgb(20 123 99 / 0.3);
 }
 
 .connectionInfo {
   margin-top: 8px;
   font-size: 12px;
-  background-color: rgba(0, 150, 136, 0.05);
+  background-color: rgb(20 123 99 / 0.05);
   padding: 8px;
   border-radius: 8px;
   display: flex;
@@ -240,7 +240,7 @@
 }
 
 .connectionLabel {
-  color: #009688;
+  color: var(--brand-primary);
   font-weight: 600;
   margin-right: 8px;
 }
@@ -249,7 +249,7 @@
   display: block;
   margin: 10px auto 0; /* Reduced from 15px */
   padding: 4px 10px;
-  background-color: #009688;
+  background-color: var(--brand-primary);
   color: white;
   border-radius: 4px;
   font-size: 12px;
@@ -262,7 +262,7 @@
 }
 
 .closePanel:hover {
-  background-color: #00796b;
+  background-color: var(--brand-primary-hover);
   box-shadow: 0 3px 6px rgba(0,0,0,0.15);
 }
 

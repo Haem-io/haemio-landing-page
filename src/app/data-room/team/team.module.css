@@ -85,7 +85,7 @@
   background: var(--primary-color);
   color: white;
   transform: translateX(0) scale(1.05);
-  box-shadow: 0 4px 16px rgba(0, 150, 136, 0.25);
+  box-shadow: 0 4px 16px rgb(20 123 99 / 0.25);
 }
 
 .carouselArrow:active {

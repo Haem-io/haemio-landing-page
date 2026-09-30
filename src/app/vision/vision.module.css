@@ -15,7 +15,7 @@
   font-size: 3rem;
   font-weight: 800;
   margin-bottom: 1.5rem;
-  color: #009688;
+  color: var(--brand-primary);
   letter-spacing: -0.02em;
 }
 
@@ -48,8 +48,8 @@
 }
 
 .visionCard:hover {
-  border-color: #009688;
-  box-shadow: 0 10px 25px -5px rgba(0, 150, 136, 0.15);
+  border-color: var(--brand-primary);
+  box-shadow: 0 10px 25px -5px rgb(20 123 99 / 0.15);
   transform: translateY(-4px);
 }
 

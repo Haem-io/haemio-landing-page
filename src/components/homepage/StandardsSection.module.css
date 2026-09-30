@@ -70,7 +70,7 @@
 .badge:hover {
   transform: translateY(-3px);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
-  border-color: rgba(0, 150, 136, 0.3);
+  border-color: rgb(20 123 99 / 0.3);
 }
 
 .badgeAccent {
@@ -79,7 +79,7 @@
   top: 0;
   bottom: 0;
   width: 4px;
-  background: linear-gradient(180deg, #009688, #4DB6AC);
+  background: linear-gradient(180deg, var(--brand-primary), var(--brand-mark));
   border-radius: 16px 0 0 16px;
 }
 
@@ -90,7 +90,7 @@
 .badgeName {
   font-size: 1.5rem;
   font-weight: 800;
-  color: #009688;
+  color: var(--brand-primary);
   margin-bottom: 0.25rem;
   letter-spacing: -0.01em;
 }
@@ -99,7 +99,7 @@
   display: inline-block;
   font-size: 0.8rem;
   font-weight: 600;
-  color: #00796b;
+  color: var(--brand-primary-hover);
   background: #e0f2f1;
   padding: 0.2rem 0.65rem;
   border-radius: 100px;

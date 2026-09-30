@@ -1,6 +1,6 @@
 .section {
   padding: 9rem 0;
-  background: #fbfffd;
+  background: var(--brand-surface);
 }
 
 .container {
@@ -16,7 +16,7 @@
   align-items: start;
   margin-bottom: 5rem;
   padding-top: 1.4rem;
-  border-top: 1px solid #c7dfd8;
+  border-top: 1px solid var(--brand-border);
 }
 
 .kicker {
@@ -30,9 +30,9 @@
 .header h2 {
   max-width: 690px;
   margin: 0;
-  color: #123c36;
+  color: var(--brand-ink);
   font-size: clamp(2.3rem, 4.4vw, 4rem);
-  font-weight: 510;
+  font-weight: 600;
   letter-spacing: -0.055em;
   line-height: 1.03;
 }
@@ -45,7 +45,7 @@
 }
 
 .list {
-  border-bottom: 1px solid #c7dfd8;
+  border-bottom: 1px solid var(--brand-border);
 }
 
 .project {
@@ -53,11 +53,11 @@
   grid-template-columns: 0.45fr 1.95fr;
   gap: 2rem;
   padding: 2.2rem 0 2.5rem;
-  border-top: 1px solid #c7dfd8;
+  border-top: 1px solid var(--brand-border);
 }
 
 .projectIndex {
-  color: #00897b;
+  color: var(--brand-primary);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.68rem;
 }
@@ -75,9 +75,9 @@
 
 .projectBody h3 {
   margin: 0 0 0.85rem;
-  color: #123c36;
+  color: var(--brand-ink);
   font-size: clamp(1.7rem, 3vw, 2.6rem);
-  font-weight: 520;
+  font-weight: 600;
   letter-spacing: -0.045em;
 }
 
@@ -101,7 +101,7 @@
 
 .projectFooter a {
   flex: 0 0 auto;
-  color: #007467;
+  color: var(--brand-primary-hover);
   font-weight: 620;
 }
 

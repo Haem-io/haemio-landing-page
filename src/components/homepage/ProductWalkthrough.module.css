@@ -1,7 +1,7 @@
 .section {
   padding: 9rem 0;
-  background: #eaf7f3;
-  border-block: 1px solid #cbe4dd;
+  background: var(--brand-canvas);
+  border-block: 1px solid var(--brand-border);
 }
 
 .container {
@@ -17,7 +17,7 @@
   align-items: start;
   margin-bottom: 7rem;
   padding-top: 1.4rem;
-  border-top: 1px solid #bcd9d1;
+  border-top: 1px solid var(--brand-border);
 }
 
 .kicker {
@@ -30,9 +30,9 @@
 
 .sectionTitle {
   margin: 0;
-  color: #123c36;
+  color: var(--brand-ink);
   font-size: clamp(2.3rem, 4.5vw, 4.2rem);
-  font-weight: 510;
+  font-weight: 600;
   letter-spacing: -0.055em;
   line-height: 1.03;
 }
@@ -84,9 +84,9 @@
 
 .rowTitle {
   margin-bottom: 1rem;
-  color: #123c36;
+  color: var(--brand-ink);
   font-size: clamp(1.8rem, 3vw, 2.8rem);
-  font-weight: 520;
+  font-weight: 600;
   letter-spacing: -0.045em;
   line-height: 1.08;
 }
@@ -104,7 +104,7 @@
   gap: 0;
   margin: 0;
   padding: 0;
-  border-top: 1px solid #d5d7d3;
+  border-top: 1px solid var(--brand-border);
   list-style: none;
 }
 
@@ -113,7 +113,7 @@
   align-items: flex-start;
   gap: 0.65rem;
   padding: 0.72rem 0;
-  border-bottom: 1px solid #d5d7d3;
+  border-bottom: 1px solid var(--brand-border);
   color: #4f5653;
   font-size: 0.78rem;
   line-height: 1.5;
@@ -124,7 +124,7 @@
   height: 12px;
   flex: 0 0 auto;
   margin-top: 0.18rem;
-  color: #00897b;
+  color: var(--brand-primary);
 }
 
 .imageCol {
@@ -141,9 +141,9 @@
   width: 100%;
   height: auto;
   border: 1px solid #cbd7d3;
-  border-radius: 2px;
+  border-radius: var(--brand-card-radius);
   background: #fff;
-  box-shadow: 8px 10px 0 #c9e5de;
+  box-shadow: var(--brand-shadow);
 }
 
 @media (max-width: 840px) {

@@ -81,7 +81,7 @@
 }
 
 .sortable:hover {
-  background-color: rgba(0, 150, 136, 0.1);
+  background-color: rgb(20 123 99 / 0.1);
 }
 
 .sortIcon {

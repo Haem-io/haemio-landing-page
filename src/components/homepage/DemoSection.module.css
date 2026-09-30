@@ -40,14 +40,14 @@
 }
 
 .nameLink {
-  color: #009688;
+  color: var(--brand-primary);
   text-decoration: none;
   font-weight: 600;
   transition: color 0.2s ease;
 }
 
 .nameLink:hover {
-  color: #00796b;
+  color: var(--brand-primary-hover);
   text-decoration: underline;
 }
 
