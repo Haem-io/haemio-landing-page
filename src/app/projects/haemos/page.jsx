@@ -1,46 +1,32 @@
 import ProjectPage from '../../../components/projects/ProjectPage';
+import LabExample from './LabExample';
 
 export const metadata = {
-  title: 'haemOS Workflow Project',
-  description: 'A sandbox proof of concept for a connected haematology-oncology referral, result, classification and sign-off workflow.',
+  title: 'haemOS | Laboratory reporting',
+  description: 'See how a reporting clinician tracks results from different labs and signs off one blood cancer report.',
 };
 
 const project = {
-  eyebrow: 'haemOS · Beyond HODS',
-  title: 'A connected workspace for the whole diagnostic pathway.',
-  summary: 'haemOS is a proof of concept exploring what a modern successor to fragmented HODS-era workflows could look like.',
-  facts: [
-    { label: 'Stage', value: 'Sandbox proof of concept' },
-    { label: 'Entry paths', value: 'Epic SMART sandbox and external portal' },
-    { label: 'Environment', value: 'Synthetic data only' },
-  ],
-  problemTitle: 'The opportunity is larger than replacing a form or recreating an inbox.',
-  problem: [
-    'A diagnostic workflow crosses organisations, laboratory systems, referrals, source results, specialist interpretation and final reporting. Re-entering the same information at each boundary creates delay and makes provenance harder to follow.',
-    'haemOS explores a single case workspace in which the referral, validated source results, classification support, report generation and sign-off can remain connected without asking laboratory staff to duplicate their work.',
-  ],
-  workflowTitle: 'A case moves forward without losing its source context.',
+  status: 'Prototype · Fictional case',
+  title: 'haemOS brings several lab results into one report',
+  summary: 'Maya’s doctor requests three tests after her leukaemia returns. The results arrive at different times. In haemOS, the reporting clinician can see what’s back, what’s missing and which lab sent each result.',
+  workflowTitle: 'Who does what?',
   steps: [
-    { title: 'Create or receive a referral', text: 'A case can begin in an Epic SMART on FHIR sandbox flow or through an external clinician portal with NHS PDS sandbox lookup.' },
-    { title: 'Receive validated results', text: 'Reporting clinicians review results in Epic. Validated component results are then received idempotently by haemOS; browser users cannot alter those source results.' },
-    { title: 'Review the case workspace', text: 'The workspace aggregates available components and provides access to classification support while preserving the distinction between source data and derived outputs.' },
-    { title: 'Generate and sign off', text: 'The proof of concept includes diagnostic-request PDF generation, report creation and a final sign-off workflow.' },
+    { title: 'The doctor refers a patient', text: 'The referral records the clinical question and the tests needed.' },
+    { title: 'Labs send their results', text: 'Each lab checks its own result. The original stays linked to the case.' },
+    { title: 'A specialist reviews the case', text: 'The specialist checks the findings together and writes an interpretation.' },
+    { title: 'The clinician signs off', text: 'The referring doctor receives one report to use in the next discussion about care.' },
   ],
-  provides: [
-    'Two sandbox entry paths for different referral contexts',
-    'A unified case view from referral to sign-off',
-    'Explicit provenance for results received from the reporting system',
-    'Draft and published local pathway configuration',
-  ],
+  context: 'We’re working with Manchester University NHS Foundation Trust to test whether haemOS could replace the software behind HODS, the regional blood cancer diagnostic service. This example runs entirely in your browser.',
   boundaries: [
-    'Proof of concept for sandbox evaluation only',
-    'No live MFT Digital integration is claimed',
-    'Not a medical device and not for live clinical decision-making',
-    'Organisational onboarding, assurance and production credentials remain external gates',
+    'Sandbox testing only. There is no live connection to the Trust’s systems.',
+    'The prototype tests referrals through Epic SMART on FHIR and an external portal with NHS PDS test data.',
+    'Users cannot edit the original lab results. Classification suggestions remain separate from those results.',
+    'This prototype is not a medical device or for clinical use. A live rollout would require local approvals and technical assurance.',
   ],
-  next: { href: '/projects/cambodia', label: 'Cambodia AML workspace' },
+  next: { href: '/projects/cambodia', label: 'Cambodia registry' },
 };
 
 export default function HaemosProjectPage() {
-  return <ProjectPage project={project} />;
+  return <ProjectPage project={project}><LabExample /></ProjectPage>;
 }

@@ -6,32 +6,17 @@ export const metadata = {
 };
 
 const project = {
-  eyebrow: 'Cambodia · AML data',
-  title: 'Turning clinical proformas into a reviewable AML register.',
-  summary: 'A focused application for deterministic extraction, evidence review and governed cohort exploration of Cambodian AML proformas.',
-  facts: [
-    { label: 'Stage', value: 'Prototype' },
-    { label: 'Documents', value: 'Tumor Board and CanReg PDFs' },
-    { label: 'Core method', value: 'Deterministic and source-linked' },
-  ],
-  problemTitle: 'Useful clinical data is often present, but trapped inside documents and inconsistent workflows.',
-  problem: [
-    'The Cambodia application is designed around the forms already used by the clinical team. It extracts a governed set of AML fields from digitally generated PDFs and keeps each value connected to its source evidence for review.',
-    'Approved records then form a shared register that can be searched and explored through typed, allow-listed cohort queries without giving free-form text direct access to the database.',
-  ],
-  workflowTitle: 'Documents become data without becoming a black box.',
+  status: 'Calmette Hospital · Cambodia',
+  title: 'Finding a patient’s treatment history across tumour board forms',
+  summary: 'To see which patients received a treatment and who had follow-up, a clinician might have to open dozens of forms. The registry makes those records searchable and keeps a link to each original document.',
+  workflowTitle: 'How a form becomes a searchable record',
   steps: [
-    { title: 'Import the existing proformas', text: 'Users can upload supported PDFs individually or stage larger PDF and ZIP imports. Unsupported or ambiguous documents fail closed for review.' },
-    { title: 'Review source-linked extraction', text: 'Each governed value is shown with its source evidence. Corrections preserve the original extracted value and are recorded in the audit trail.' },
-    { title: 'Approve the shared record', text: 'Reviewed cases enter a role-controlled clinical workspace with retained source documents, activity logging and recoverable deletion.' },
-    { title: 'Explore the cohort', text: 'A visual builder and compact typed language compile through the same allow-listed field catalogue to parameterised queries.' },
+    { title: 'Import the form', text: 'Staff upload a supported tumour board or CanReg PDF.' },
+    { title: 'Check the entry', text: 'A reviewer compares each value with the source document and corrects any errors.' },
+    { title: 'Approve the record', text: 'The reviewed entry joins the shared register. The team can see who changed it and why.' },
+    { title: 'Find similar cases', text: 'Clinicians can filter records by treatment or follow-up and check the original evidence.' },
   ],
-  provides: [
-    'Deterministic extraction from supported digital PDFs',
-    'Evidence-linked review and correction history',
-    'Bulk-import controls and explicit conflict handling',
-    'Governed cohort queries with reusable templates',
-  ],
+  context: 'In Phnom Penh, the team can keep using familiar forms while building a history of care for patients with acute myeloid leukaemia (AML).',
   boundaries: [
     'Synthetic documents and records are used in development',
     'Unsupported scans fail closed rather than being guessed',

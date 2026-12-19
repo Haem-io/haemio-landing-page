@@ -1,0 +1,110 @@
+.results {
+  --ink: #292c40;
+  --muted: #55576a;
+  --border: #ccd7d1;
+  --accent: #464a80;
+  --band: #b3b3d4;
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  color: var(--ink);
+}
+
+.results h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 650;
+  line-height: 1.35;
+  scroll-margin-top: 1rem;
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem 2rem;
+  padding: 1rem 0;
+  border-block: 1px solid var(--border);
+}
+
+.domain { min-width: 0; padding: 0; margin: 0; border: 0; color: var(--muted); font-size: 0.875rem; }
+.options span, .actions button {
+  min-height: 2.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 1rem;
+}
+.domain legend { padding: 0; margin-bottom: 0.4rem; }
+.options { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.options label { position: relative; cursor: pointer; }
+.options span { display: flex; align-items: center; padding: 0.4rem 0.75rem; }
+.options input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.options input:checked + span { color: white; background: var(--accent); border-color: var(--accent); font-weight: 650; }
+.options input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.score { margin: 0; font-size: 1rem; }
+.score strong { margin-inline-start: 0.25rem; font-size: 1.3rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.note, .size, .legend, .scaleLabels { color: var(--muted); font-size: 0.875rem; }
+.note, .size, .comment { margin: 0; line-height: 1.55; }
+
+.legend, .legend span, .actions { display: flex; flex-wrap: wrap; align-items: center; }
+.legend { gap: 0.25rem 1rem; }
+.legend span { gap: 0.4rem; }
+.legendBand { width: 1rem; height: 0.55rem; border: 1px solid #8586ab; background: var(--band); }
+
+.comparisons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.comparison { min-width: 0; padding: 0; }
+.comparison + .comparison { padding-inline-start: 1.5rem; border-inline-start: 1px solid var(--border); }
+.comparison h3 { margin: 0; font-size: 1.06rem; font-weight: 650; line-height: 1.4; }
+.size { margin-top: 0.15rem; }
+.scale { margin: 1.25rem 0 0.8rem; padding-inline: 0.35rem; }
+.track { position: relative; height: 0.55rem; border-radius: 2px; background: #e8e8f0; }
+.typicalBand { position: absolute; inset: 0 25%; background: var(--band); border-inline: 1px solid #8586ab; }
+.legendMarker, .marker {
+  width: 0;
+  height: 0;
+  border: solid transparent;
+  border-width: 0.5rem 0.35rem 0;
+  border-top-color: var(--accent);
+}
+.marker { position: absolute; bottom: 100%; transform: translateX(-50%); }
+.scaleLabels { display: flex; justify-content: space-between; gap: 0.5rem; margin-top: 0.25rem; }
+.interpretation { margin: 0 0 0.25rem; font-weight: 600; }
+.actions { gap: 0.5rem; }
+.actions button { padding: 0.5rem 0.85rem; font-weight: 550; }
+.actions button:hover { background: #f2f6f3; border-color: var(--accent); }
+.actions button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 44rem) {
+  .results { gap: 1.1rem; }
+  .summary { display: grid; gap: 0.9rem; align-items: start; }
+  .options span { min-height: 3rem; }
+  .score { display: flex; flex-wrap: wrap; gap: 0.25rem 0.65rem; align-items: baseline; }
+  .score strong { margin: 0; font-size: 1.55rem; line-height: 1.3; white-space: nowrap; }
+  .note { font-size: 0.9375rem; }
+  .legend { column-gap: 0.85rem; }
+  .legend span { flex-wrap: nowrap; }
+  .comparisons { grid-template-columns: 1fr; gap: 1.15rem; }
+  .comparison + .comparison { padding: 1.15rem 0 0; border-inline: 0; border-top: 1px solid var(--border); }
+  .cohortLabel { display: flex; flex-wrap: wrap; gap: 0.1rem 0.8rem; align-items: baseline; }
+  .size { margin: 0; }
+  .scale { padding-inline: 0.45rem; }
+  .track, .legendBand { height: 0.7rem; }
+  .marker, .legendMarker { border-width: 0.62rem 0.43rem 0; }
+  .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+  .actions button { min-height: 3rem; line-height: 1.35; }
+}
+
+@media (forced-colors: active) {
+  .options input:checked + span { border: 2px solid Highlight; }
+  .track { outline: 1px solid CanvasText; }
+  .typicalBand, .legendBand { background: Highlight; forced-color-adjust: none; }
+  .marker, .legendMarker { border-top-color: CanvasText; }
+}

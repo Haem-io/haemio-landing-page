@@ -58,7 +58,7 @@ export default function ComplianceFooter() {
     { title: 'Clinical trials', href: '/clinical-trials' },
     { title: 'Articles', href: '/articles' },
     { title: 'Team', href: '/team' },
-    { title: 'App Login', href: 'https://app.haem.io/', external: true },
+    { title: 'Products & sign in', href: '/products' },
   ];
 
   return (
@@ -69,8 +69,7 @@ export default function ComplianceFooter() {
           <div className={styles.section}>
             <div className={styles.sectionTitle}><BrandLogo /></div>
             <p className={styles.description}>
-              Clinician-facing haematology decision support using transparent WHO 2022 and ICC 2022
-              criteria mapping. Outputs support professional review and do not replace clinical judgement.
+              Software for haematology teams, from the laboratory to clinical follow-up. Outputs support professional review and do not replace clinical judgement.
             </p>
             <div className={styles.contact}>
               <p>
@@ -127,6 +126,9 @@ export default function ComplianceFooter() {
         <div className={styles.bottomBar}>
           <div className={styles.copyright}>
             <p>© {new Date().getFullYear()} Haem.io. All rights reserved.</p>
+            <p>
+              Other projects: <a href="https://pluraterra.com/" className={styles.link} target="_blank" rel="noopener noreferrer">Pluraterra</a>
+            </p>
             <p className={styles.disclaimer}>
               This tool is for healthcare professional decision support only and should not replace clinical judgement.
             </p>

@@ -53,10 +53,10 @@ export const metadata = {
   },
   icons: {
     icon: [
-      { url: '/favicon.ico?v=helix-1', sizes: '16x16 32x32 48x48', type: 'image/x-icon' },
-      { url: '/favicon.svg?v=helix-1', sizes: 'any', type: 'image/svg+xml' },
+      { url: '/favicon.ico?v=helix-2', sizes: '16x16 32x32 48x48', type: 'image/x-icon' },
+      { url: '/favicon.svg?v=helix-2', sizes: 'any', type: 'image/svg+xml' },
     ],
-    apple: [{ url: '/apple-touch-icon.png?v=helix-1', sizes: '180x180', type: 'image/png' }],
+    apple: [{ url: '/apple-touch-icon.png?v=helix-2', sizes: '180x180', type: 'image/png' }],
   }
 };
 
@@ -76,11 +76,12 @@ export default function RootLayout({ children }) {
             {/* Desktop Navigation */}
             <nav className="desktop-nav" aria-label="Primary navigation">
               <ul>
-                <li><Link href="/#projects">Projects</Link></li>
+                <li><Link href="/#projects">Ecosystem</Link></li>
                 <li><Link href="/clinical-trials">Clinical trials</Link></li>
+                <li><Link href="/filmbench">FilmBench</Link></li>
                 <li><Link href="/articles">Articles</Link></li>
                 <li><Link href="/team">Team</Link></li>
-                <li><a className="header-login" href="https://app.haem.io/" target="_blank" rel="noopener noreferrer">Sign in</a></li>
+                <li><Link className="header-login" href="/products">Sign in</Link></li>
               </ul>
             </nav>
 

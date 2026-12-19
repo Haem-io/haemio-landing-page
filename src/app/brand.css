@@ -33,16 +33,10 @@ body { font-family: var(--brand-font); -webkit-font-smoothing: antialiased; }
   outline: 2px solid var(--brand-primary); outline-offset: 3px;
 }
 .haemio-brand {
-  display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0;
+  display: inline-flex; flex-direction: column; align-items: flex-start; gap: 3px; flex-shrink: 0;
   color: var(--brand-ink); line-height: 1.2; text-decoration: none;
 }
-.haemio-brand .haemio-brand__mark { display: block; width: 30px; height: 36px; flex-shrink: 0; }
-.haemio-brand .haemio-brand__copy { display: flex; flex-direction: column; gap: 3px; }
-.haemio-brand .haemio-brand__name {
-  display: block; font-family: var(--brand-font); font-size: 20px; font-weight: 650;
-  letter-spacing: -.045em; color: var(--brand-ink); line-height: 1.1; text-transform: none;
-}
-.haemio-brand .haemio-brand__name span { color: var(--brand-primary); font: inherit; letter-spacing: inherit; display: inline; margin: 0; text-transform: none; }
+.haemio-brand .haemio-brand__mark { display: block; width: 120px; height: auto; flex-shrink: 0; }
 .haemio-brand .haemio-brand__product {
   display: block; color: var(--brand-muted); font: 500 11px/1.3 var(--brand-font);
   letter-spacing: .01em; text-transform: none; margin: 0;

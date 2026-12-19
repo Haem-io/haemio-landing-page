@@ -32,14 +32,10 @@ export default function CookieBanner() {
     <div className={styles.cookieBanner}>
       <div className={styles.content}>
         <div className={styles.text}>
-          <p className={styles.kicker}>Cookie preferences</p>
           <p>
-            We use essential local storage to remember this choice and privacy-focused analytics
-            after you accept to understand site usage. We do not use advertising trackers or personalised ads.
+            We store your choice on this device and only use analytics if you accept. We don’t use advertising trackers or personalised ads.{' '}
+            <a href="/privacy-policy" className={styles.privacyLink}>Privacy notice</a>
           </p>
-          <a href="/privacy-policy" className={styles.privacyLink}>
-            Read our privacy notice
-          </a>
         </div>
         <div className={styles.actions}>
           <button onClick={handleDecline} className={styles.declineButton}>

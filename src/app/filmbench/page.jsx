@@ -1,0 +1,43 @@
+import Leaderboard from './Leaderboard';
+import pilot from './pilot.json';
+import styles from './FilmBench.module.css';
+
+const title = 'FilmBench | Blood film AI benchmark';
+const description = 'Compare models on blast detection, blood cell identification and focus selection. Explore results, methods and limitations from the Haem.io research pilot.';
+
+export const metadata = {
+  title, description,
+  alternates: { canonical: '/filmbench' },
+  openGraph: { title, description, type: 'website', url: '/filmbench', images: ['/haemio-cell.webp'] },
+  twitter: { card: 'summary_large_image', title, description, images: ['/haemio-cell.webp'] },
+};
+
+export default function FilmBench() {
+  const date = new Date(pilot.date).toLocaleDateString('en-GB', {
+    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+  });
+  return (
+    <article className={styles.page}>
+      <div className={styles.wrap}>
+        <div className={styles.top}>
+          <span className={styles.kicker}>Research pilot · Results as of <time dateTime={pilot.date}>{date}</time></span>
+          <h1>FilmBench</h1>
+          <p>How well can AI identify cells and choose a sharp view of a blood film? Compare the results and see how each model made its decisions.</p>
+        </div>
+        <Leaderboard results={pilot.results} />
+        <div className={styles.notes}>
+          <div>
+            <h2>What the pilot tested</h2>
+            <p>Each reader saw individual cell images or three views of the same cell. These trials do not measure how well a model searches a whole slide or interprets a patient’s film.</p>
+            <p>Several readers share a common model. The source labels await independent review. These exploratory results cannot support clinical decisions.</p>
+          </div>
+          <div>
+            <h2>Image sources</h2>
+            <p><a href="https://doi.org/10.5281/zenodo.17333317">KU-Optofil · Yarıkan et al.</a> We converted the images to RGB PNG and selected 25 cells in each of eight classes from the donor-grouped test split. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+            <p><a href="https://doi.org/10.6084/m9.figshare.26781052.v1">Multi-focus white blood cells · Park et al.</a> We combined three focal planes in shuffled order for each of 50 slide groups. Donor independence is unknown. <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></p>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}

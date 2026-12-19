@@ -1,10 +1,18 @@
-'use client';
+import Link from 'next/link';
+import styles from './filmbench/FilmBench.module.css';
+import Ecosystem from '../components/homepage/Ecosystem';
 
-import HeroSection from '../components/homepage/HeroSection';
-import ProjectsSection from '../components/homepage/ProjectsSection';
-import ProductWalkthrough from '../components/homepage/ProductWalkthrough';
-import EndorsementsSection from '../components/homepage/EndorsementsSection';
-import CtaSection from '../components/homepage/CtaSection';
+const title = 'Haem.io | Connected haematology';
+const description = 'Explore the software Haem.io is building with haematology teams, from laboratory reporting and specialist review to clinical trials and follow-up.';
+const image = { url: '/haemio-cell.webp', alt: 'A blood cell traced in fine green filaments' };
+
+export const metadata = {
+  title: { absolute: title },
+  description,
+  keywords: ['Haem.io', 'haematology', 'laboratory reporting', 'clinical trials', 'blood cancer'],
+  openGraph: { title, description, type: 'website', siteName: 'Haem.io', url: '/', images: [image] },
+  twitter: { card: 'summary_large_image', title, description, images: [image] },
+};
 
 export default function Home() {
   const structuredData = {
@@ -15,27 +23,15 @@ export default function Home() {
         name: 'Haem.io',
         alternateName: 'Haemio',
         url: 'https://haem.io',
-        logo: 'https://haem.io/favicon.svg'
+        logo: 'https://haem.io/brand/haemio-mark.svg',
+        description
       },
       {
         '@type': 'WebSite',
         name: 'Haem.io',
         alternateName: 'Haemio',
         url: 'https://haem.io',
-        potentialAction: {
-          '@type': 'SearchAction',
-          target: 'https://haem.io/articles?q={search_term_string}',
-          'query-input': 'required name=search_term_string'
-        }
-      },
-      {
-        '@type': 'ItemList',
-        name: 'Haem.io current projects',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, url: 'https://haem.io/projects/eln-response', name: 'AML treatment response' },
-          { '@type': 'ListItem', position: 2, url: 'https://haem.io/projects/haemos', name: 'haemOS diagnostic workflow' },
-          { '@type': 'ListItem', position: 3, url: 'https://haem.io/projects/cambodia', name: 'Cambodia AML workspace' }
-        ]
+        description
       }
     ]
   };
@@ -46,11 +42,17 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <HeroSection />
-      <ProjectsSection />
-      <ProductWalkthrough />
-      <EndorsementsSection />
-      <CtaSection />
+      <Ecosystem />
+      <section className={styles.teaser} aria-labelledby="filmbench-title">
+        <div className={styles.wrap}>
+          <div>
+            <span className={styles.kicker}>Research · FilmBench</span>
+            <h2 id="filmbench-title">How well can AI read a blood film?</h2>
+            <p>Compare which models found more blasts and how often they flagged other cells.</p>
+          </div>
+          <Link href="/filmbench">Explore FilmBench <span aria-hidden="true">↗</span></Link>
+        </div>
+      </section>
     </div>
   );
 }

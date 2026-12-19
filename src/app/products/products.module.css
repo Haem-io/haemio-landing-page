@@ -1,0 +1,33 @@
+.page {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 3rem 2rem 4rem;
+  color: var(--brand-ink);
+}
+
+.intro { margin-bottom: 2rem; }
+.intro h1 { margin: 0 0 .5rem; font-size: 2rem; font-weight: 600; letter-spacing: -.035em; }
+.intro p { margin: 0; color: var(--brand-text); font-size: 1rem; }
+.directory { width: 100%; border-collapse: collapse; text-align: left; }
+.directory thead th { padding: .75rem 1rem; background: var(--brand-canvas); border-block: 1px solid var(--brand-border); color: var(--brand-muted); font-size: .875rem; font-weight: 500; }
+.directory tbody th, .directory td { padding: 1.25rem 1rem; border-bottom: 1px solid var(--brand-border); vertical-align: middle; }
+.directory tbody th { width: 53%; font-weight: 400; }
+.name { display: block; margin-bottom: .2rem; font-size: 1rem; font-weight: 600; }
+.description { display: block; color: var(--brand-text); font-size: 1rem; }
+.access { color: var(--brand-muted); font-size: .875rem; }
+.linkCell { text-align: right; }
+.action { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .5rem .875rem; border: 1px solid var(--brand-control-border); border-radius: var(--brand-control-radius); color: var(--brand-primary); font-size: .875rem; font-weight: 500; white-space: nowrap; }
+.action:hover { background: var(--brand-soft); border-color: var(--brand-primary); }
+.srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+@media (max-width: 700px) {
+  .page { padding: 2rem 1.25rem 3rem; }
+  .directory, .directory tbody { display: block; }
+  .directory thead { display: none; }
+  .directory tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .75rem 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--brand-border); }
+  .directory tr:first-child { border-top: 1px solid var(--brand-border); }
+  .directory tbody th, .directory td { padding: 0; border: 0; width: auto; }
+  .directory tbody th { grid-column: 1 / -1; }
+  .access { align-self: center; }
+  .linkCell { align-self: center; }
+}

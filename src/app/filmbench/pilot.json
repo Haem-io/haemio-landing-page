@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-19",
+  "results": [
+    {
+      "task": "focus",
+      "model": "Noise-adjusted contrast",
+      "hits": 36
+    },
+    {
+      "task": "blast",
+      "model": "Duplex 3 add",
+      "hits": 19,
+      "other": 14
+    },
+    {
+      "task": "blast",
+      "model": "Duplex 3 pooled",
+      "hits": 17,
+      "other": 3
+    },
+    {
+      "task": "blast",
+      "model": "Iris 1",
+      "hits": 16,
+      "other": 5
+    },
+    {
+      "task": "blast",
+      "model": "Fovea 1",
+      "hits": 19,
+      "other": 13
+    },
+    {
+      "task": "cells",
+      "model": "SmolVLM 256M",
+      "hits": 25
+    },
+    {
+      "task": "blast",
+      "model": "SmolVLM 256M",
+      "hits": 0,
+      "other": 0
+    },
+    {
+      "task": "focus",
+      "model": "SmolVLM 256M",
+      "hits": 12
+    }
+  ]
+}

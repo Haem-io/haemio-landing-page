@@ -29,11 +29,12 @@ export default function MobileNav() {
       {/* Mobile Navigation */}
       <div className={`mobile-nav ${isOpen ? 'show' : ''}`}>
         <ul>
-          <li><Link href="/#projects" onClick={closeMenu}>Projects</Link></li>
+          <li><Link href="/#projects" onClick={closeMenu}>Ecosystem</Link></li>
           <li><Link href="/clinical-trials" onClick={closeMenu}>Clinical trials</Link></li>
+          <li><Link href="/filmbench" onClick={closeMenu}>FilmBench</Link></li>
           <li><Link href="/articles" onClick={closeMenu}>Articles</Link></li>
           <li><Link href="/team" onClick={closeMenu}>Team</Link></li>
-          <li><a className="mobile-login" href="https://app.haem.io/" target="_blank" rel="noopener noreferrer">Sign in</a></li>
+          <li><Link className="mobile-login" href="/products" onClick={closeMenu}>Sign in</Link></li>
         </ul>
       </div>
     </>

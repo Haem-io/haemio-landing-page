@@ -1,0 +1,25 @@
+.example {
+  background: #082e2b;
+  color: white;
+  padding: 18px;
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  align-items: center;
+  gap: 22px;
+  font-size: 14px;
+}
+.demo { padding-inline: 5px; }
+.demo strong { font-weight: 550; }
+.demo ul { margin: 10px 0 14px; }
+.demo li { display: flex; justify-content: space-between; gap: 6px; border-block-end: 1px solid #ffffff30; padding: 7px 0; }
+.demo li span { color: #ecce92; font-size: 13px; white-space: nowrap; }
+.demo li [data-ready="true"] { color: #99edce; }
+.progress span { display: block; color: #cce6de; font-size: 13px; line-height: 1.45; min-height: 3em; }
+.demo button { background: #a1efd2; color: #082e2b; padding: 8px 15px; border-radius: 22px; margin-top: 10px; }
+.example img { width: 100%; height: auto; display: block; border-radius: 5px; cursor: zoom-in; }
+.example figcaption { color: #cce6de; font-size: 12px; margin-top: 7px; }
+@media(max-width: 780px) {
+  .example { grid-template-columns: 1fr; padding: 14px; gap: 14px; }
+  .demo { padding: 0; }
+}

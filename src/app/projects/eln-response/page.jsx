@@ -6,32 +6,17 @@ export const metadata = {
 };
 
 const project = {
-  eyebrow: 'The Christie · AML treatment response',
-  title: 'Making treatment response criteria easier to apply and review.',
-  summary: 'An internal clinical coordination aid for applying ELN 2017 or 2022 AML response criteria with explicit, auditable reasoning.',
-  facts: [
-    { label: 'Stage', value: 'Internal evaluation and handoff' },
-    { label: 'Guidelines', value: 'ELN 2017 and ELN 2022' },
-    { label: 'Output', value: 'On-screen review and PDF report' },
-  ],
-  problemTitle: 'Response assessment contains simple thresholds—but the surrounding evidence is rarely simple.',
-  problem: [
-    'Marrow findings, circulating blasts, extramedullary disease, count recovery and assessment timing all contribute to the final category. Missing or ambiguous values should not quietly become negative findings.',
-    'The tool is being developed to make those inputs, thresholds and unresolved items visible to the clinical team, while keeping the final interpretation with the responsible clinician and protocol.',
-  ],
-  workflowTitle: 'One calculation, with the full working left visible.',
+  status: 'The Christie · Internal evaluation',
+  title: 'Checking how a patient responded to AML treatment',
+  summary: 'The response tool shows clinicians which blood counts and marrow findings support a treatment response assessment, alongside any missing information.',
+  workflowTitle: 'How the team checks an assessment',
   steps: [
-    { title: 'Record the assessment', text: 'Choose the ELN version and enter marrow, disease and response-assessment findings. Required, conditional and contextual fields remain distinct.' },
-    { title: 'Bring in blood counts', text: 'Enter counts manually, paste copied laboratory text, or upload CSV data. The selected assessment window and source dates remain visible.' },
-    { title: 'Apply deterministic criteria', text: 'The engine evaluates CR, CRh, CRi, MLFS, PR and incomplete or non-evaluable states against the configured guideline version.' },
-    { title: 'Review and export', text: 'The result includes the values used, threshold checks, missing-data warnings and compact summaries of other categories considered.' },
+    { title: 'Choose the criteria', text: 'The clinician selects the 2017 or 2022 European LeukemiaNet (ELN) criteria for the assessment.' },
+    { title: 'Add the results', text: 'Enter the marrow findings and blood counts. Check the dates against the assessment window.' },
+    { title: 'Review the evidence', text: 'The clinician can see which criteria were met and which findings are missing or uncertain.' },
+    { title: 'Share the assessment', text: 'The team can export the same evidence and criteria checks as a PDF for clinical review.' },
   ],
-  provides: [
-    'Explicit pass, fail and missing status for each relevant threshold',
-    'Visible blood-count window and selected source dates',
-    'A PDF generated from the same calculation payload',
-    'An implementation mapping back to cited ELN guideline tables',
-  ],
+  context: 'The responsible clinician interprets the result in the context of the patient and the treatment protocol. Missing values stay visible.',
   boundaries: [
     'Internal trial-coordination aid; not a medical device',
     'Results require clinical and protocol review',
@@ -42,5 +27,12 @@ const project = {
 };
 
 export default function ElnResponseProjectPage() {
-  return <ProjectPage project={project} />;
+  return <ProjectPage project={project}>
+    <figure style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: 18, padding: 14, background: '#082e2b', borderRadius: 9 }}>
+      <a href="/ecosystem/response.png" aria-label="Open the full example response assessment">
+        <img src="/ecosystem/response.png" alt="Example response assessment showing the blood and marrow results used" style={{ width: 268, maxWidth: '100%', display: 'block' }} />
+      </a>
+      <figcaption style={{ maxWidth: '34ch', color: 'white', fontSize: 14 }}>In Maya’s fictional case, marrow blasts fell from 22% to 2% after treatment. Her clinician can check the new marrow result and blood counts behind the assessment. The residual disease field shows that it was not assessed.</figcaption>
+    </figure>
+  </ProjectPage>;
 }

@@ -1,0 +1,63 @@
+.page, .teaser { background:#f7faf6; color:#102f2b; font-variant-numeric:tabular-nums; }
+.wrap { width:min(87%,1170px); margin:auto; }
+.teaser { padding:0; }
+.teaser .wrap { display:flex; align-items:center; justify-content:space-between; gap:28px; padding:56px 0; border-top:1px solid #cddfd7; }
+.teaser h2, .page h2, .method h3 { font-size:clamp(22px,2vw,28px); line-height:1.18; font-weight:550; letter-spacing:-.045em; margin:0; }
+.teaser h2 { margin:10px 0; font-size:clamp(27px,3.2vw,40px); }
+.teaser a { display:inline-flex; align-items:center; gap:20px; padding:13px 21px; white-space:nowrap; border-radius:32px; background:#075847; color:white; font-size:15px; font-weight:550; }
+.teaser a:hover { background:#0b4238; }
+.teaser p, .page p { margin:0; color:#415d55; font-size:15px; line-height:1.6; }
+.kicker { color:#066650; font-size:12px; letter-spacing:.07em; text-transform:uppercase; font-weight:600; }
+.top { padding:clamp(36px,5vw,68px) 0 30px; display:grid; grid-template-columns:1fr 1fr; gap:14px 32px; align-items:center; }
+.top .kicker { grid-column:1/-1; }
+.top h1 { margin:0; font-size:clamp(52px,6.8vw,88px); font-weight:500; letter-spacing:-.078em; line-height:1; }
+.top p { font-size:clamp(16px,1.5vw,19px); line-height:1.5; max-width:50ch; }
+.chooser { display:flex; gap:26px; border-bottom:1px solid #c7d8d1; }
+.chooser button { border-radius:0; background:none; font-size:15px; font-weight:520; color:#536c65; padding:14px 1px; border-bottom:3px solid transparent; margin-bottom:-1px; }
+.chooser button[aria-pressed=true], .chooser button:hover { color:#005a48; border-color:#008575; }
+.results { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:5%; padding:36px 0 48px; align-items:start; }
+.results h2 { margin-bottom:10px; }
+.results table { width:100%; border-collapse:collapse; text-align:right; margin:19px 0 12px; font-size:15px; }
+.results th, .results td { padding:15px 10px; border-bottom:1px solid #d3e0d8; }
+.results tr > :first-child { text-align:left; width:35%; }
+.results thead th { color:#536c65; font-size:12px; font-weight:500; line-height:1.35; vertical-align:bottom; }
+.results tbody th { padding:0; }
+.results tbody button { width:100%; text-align:left; font-size:inherit; letter-spacing:-.025em; padding:15px 10px; color:#005c48; background:none; overflow-wrap:anywhere; }
+.results tbody button:hover { text-decoration:underline; }
+.results tr[data-active=true] { background:#dfefe8; box-shadow:inset 3px 0 #008575; }
+.results td:last-child { font-weight:650; }
+.results small { display:block; color:#526960; font-size:13px; line-height:1.55; }
+.method { background:#0b3933; color:#fff; border-radius:16px; padding:clamp(22px,2.5vw,34px); overflow-wrap:anywhere; }
+.method .kicker { color:#a0e7d0; font-size:11px; }
+.method h3 { margin:8px 0 24px; }
+.method p { color:#e0f1e9; font-size:14px; margin-top:16px; }
+.dots { margin:0 0 18px; }
+.dots div { display:flex; justify-content:space-between; align-items:baseline; gap:6px; font-size:13px; }
+.dots strong { font-size:18px; font-weight:500; }
+.dots svg { display:block; width:100%; margin-top:8px; }
+.notes { display:grid; grid-template-columns:1fr 1fr; gap:6%; border-top:1px solid #c7d8d1; padding:32px 0 64px; }
+.notes h2 { font-size:21px; }
+.notes p { margin-top:12px; font-size:14px; }
+.notes a { color:#006652; text-decoration:underline; text-underline-offset:3px; }
+@media(max-width:950px){
+  .results { grid-template-columns:1fr; gap:25px; }
+  .method { display:grid; grid-template-columns:1fr 1fr; gap:12px 25px; }
+  .method .kicker,.method h3,.method p { grid-column:1/-1; margin:0; }
+  .dots { margin:0; }
+}
+@media(max-width:720px){
+  .wrap { width:89%; }
+  .top,.notes,.method { display:block; }
+  .top h1 { margin:14px 0; }
+  .teaser .wrap { align-items:flex-start; flex-direction:column; padding:32px 0; }
+  .chooser { gap:8px; justify-content:space-between; }
+  .chooser button { font-size:13px; padding:10px 0; }
+  .results { padding:25px 0 28px; }
+  .results table { font-size:13px; }
+  .results th, .results td, .results tbody button { padding:14px 5px; }
+  .results tbody button { padding-left:8px; }
+  .results thead th { font-size:11px; }
+  .method h3 { margin:8px 0 20px; }
+  .method p,.dots { margin-top:15px; }
+  .notes div + div { margin-top:26px; }
+}

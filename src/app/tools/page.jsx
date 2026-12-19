@@ -3,6 +3,15 @@ import styles from './tools.module.css';
 
 const toolRows = [
   {
+    name: 'CLL fatigue questionnaire',
+    type: 'Fatigue score calculator',
+    status: 'Prototype',
+    purpose: 'Calculate an overall fatigue score and four domain scores. Compare each with study groups with and without CLL.',
+    data: 'Use fictional responses. Answers stay in the browser tab.',
+    href: '/tools/cll-fatigue',
+    external: false,
+  },
+  {
     name: 'ELN 2022 AML Risk Calculator',
     type: 'Risk stratification calculator',
     status: 'Available',

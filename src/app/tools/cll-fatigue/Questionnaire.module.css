@@ -1,0 +1,204 @@
+:global(body):has(.sheet) { margin: 0; background: #fff; }
+.sheet, .sheet * { box-sizing: border-box; }
+.sheet { font: 1rem/1.5 system-ui, sans-serif; }
+.sheet button, .sheet select { font-family: inherit; }
+.sheet button { border: 0; cursor: pointer; }
+.sheet :focus-visible { outline: 2px solid #50538a; outline-offset: 3px; }
+.sheet .calculate { border-radius: 0.4rem; }
+.identity { display: inline-flex; align-items: center; gap: 0.55rem; color: #343863; font-weight: 680; font-size: 1.15rem; }
+.sheet {
+  --rule: #d8dfdc;
+  --muted: #55576a;
+  --accent: #464a80;
+  --columns: minmax(15rem, 1fr) repeat(5, minmax(0, 0.2fr));
+  max-width: 67rem;
+  margin: 0 auto;
+  padding: 1.25rem clamp(1rem, 4vw, 2.5rem) 3.5rem;
+  color: #292c40;
+}
+.pageLinks { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; margin-bottom: 1.25rem; padding-bottom: 0.65rem; border-bottom: 1px solid var(--rule); min-height: 3.4rem; font-size: 0.9rem; }
+.textButton { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
+.sheet h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.6rem, 3.5vw, 2.05rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+.instructions { margin: 0; color: var(--muted); }
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin: 1rem 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.textButton {
+  min-height: 2.75rem;
+  padding: 0;
+  background: transparent;
+  font-size: inherit;
+}
+.phoneAction, .phoneResponse, .phoneProgress { display: none; }
+.columnLabels, .row { display: grid; grid-template-columns: var(--columns); align-items: center; }
+.columnLabels {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  min-height: 3rem;
+  border-block: 1px solid var(--rule);
+  background: #f4f4f9;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: center;
+}
+.columnLabels > :first-child { padding-left: 0.75rem; text-align: left; }
+.question { min-width: 0; margin: 0; padding: 0; border: 0; border-bottom: 1px solid var(--rule); }
+.question[aria-current="step"] {
+  position: relative;
+  background: #efeffa;
+}
+.question[aria-current="step"]::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-inline-start: 3px solid var(--accent);
+  pointer-events: none;
+}
+.statement {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.statement > span {
+  flex: 0 0 1.5rem;
+  color: var(--muted);
+  text-align: right;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  min-height: 2.85rem;
+  cursor: pointer;
+}
+.choice input { width: 1.12rem; height: 1.12rem; accent-color: var(--accent); scroll-margin-block: 5rem; cursor: pointer; }
+.srOnly, .choice span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin-top: 1.25rem; }
+.actions > span { color: var(--muted); font-size: 0.9rem; }
+.calculate {
+  min-height: 2.75rem;
+  padding: 0.55rem 1.15rem;
+  background: var(--accent);
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+@media (max-width: 48rem), (pointer: coarse) and (max-width: 60rem) {
+  .sheet {
+    padding: 0.5rem max(1rem, env(safe-area-inset-right)) 2rem max(1rem, env(safe-area-inset-left));
+  }
+  .pageLinks { margin-bottom: 0.65rem; }
+  .textButton { display: inline-flex; align-items: center; min-height: 3rem; }
+  .instructions { max-width: 46ch; line-height: 1.45; }
+  .columnLabels, .choice { display: none; }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 0.5rem;
+    margin: 0.65rem 0 0;
+    padding-block: 0.15rem 0.45rem;
+    background: #fff;
+  }
+  .toolbar > span { display: flex; align-items: center; min-height: 3rem; }
+  .phoneAction {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    padding: 0 0.1rem;
+    background: transparent;
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .phoneProgress {
+    appearance: none;
+    display: block;
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 0.25rem;
+    overflow: hidden;
+    border: 0;
+    border-radius: 1rem;
+    background: #e4ebe7;
+    color: var(--accent);
+  }
+  .phoneProgress::-webkit-progress-bar { background: #e4ebe7; }
+  .phoneProgress::-webkit-progress-value { background: var(--accent); }
+  .phoneProgress::-moz-progress-bar { background: var(--accent); }
+  .question { padding-block: 0.85rem; }
+  .question[aria-current="step"]::before { inset-inline-start: -0.4rem; }
+  .row { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+  .statement { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0.4rem; align-items: baseline; padding: 0; }
+  .statement > span { text-align: start; }
+  .phoneResponse {
+    display: block;
+    align-self: center;
+    width: calc(100% - 1.9rem);
+    min-width: 0;
+    min-height: 3rem;
+    margin-inline-start: 1.9rem;
+    padding: 0.5rem 2rem 0.5rem 0.8rem;
+    border: 1px solid #a7b7ae;
+    border-radius: 0.4rem;
+    appearance: none;
+    background-color: #fff;
+    background-image: linear-gradient(45deg, transparent 50%, #555777 50%), linear-gradient(135deg, #555777 50%, transparent 50%);
+    background-position: calc(100% - 1.05rem) center, calc(100% - 0.75rem) center;
+    background-size: 0.3rem 0.3rem;
+    background-repeat: no-repeat;
+    color: var(--muted);
+    font: inherit;
+    font-size: max(16px, 1rem);
+    scroll-margin-block: 5rem;
+  }
+  .phoneResponse:focus-visible, .phoneAction:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .calculate { width: 100%; min-height: 3rem; }
+  .actions { gap: 0.45rem; }
+}
+
+@media (min-width: 36rem) and (max-width: 48rem), (pointer: coarse) and (min-width: 36rem) and (max-width: 60rem) {
+  .row { grid-template-columns: minmax(0, 1.3fr) minmax(12rem, 0.7fr); gap: 1rem; }
+  .phoneResponse { margin: 0; width: 100%; }
+  .question { padding-block: 0.5rem; }
+  .calculate { width: auto; }
+  .actions { gap: 1rem; }
+}
+
+@media (forced-colors: active) {
+  .phoneResponse { appearance: auto; background-image: none; }
+}

@@ -66,6 +66,11 @@ export default function ProjectsSection() {
             </article>
           ))}
         </div>
+
+        <p className={styles.toolEntry}>
+          <Link href="/tools/cll-fatigue">CLL fatigue questionnaire</Link>
+          <span>Score 15 example responses and compare the result with two study groups.</span>
+        </p>
       </div>
     </section>
   );
