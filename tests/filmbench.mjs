@@ -11,17 +11,24 @@ try {
     await page.setViewport({ width, height: 900 });
     await page.evaluateOnNewDocument(() => localStorage.setItem('cookie-consent', 'declined'));
     await page.goto(origin, { waitUntil: 'networkidle2' });
-    await page.waitForSelector('main a[href="/filmbench"]');
+    await page.waitForSelector('main a[href="/benchmarking"]');
     if (width < 769) await page.click('button[aria-label="Open navigation"]');
     const nav = width < 769 ? '.mobile-nav' : '.desktop-nav';
-    await page.waitForSelector(nav + ' a[href="/filmbench"]', { visible: true });
+    await page.waitForSelector(nav + ' a[href="/benchmarking"]', { visible: true });
     if (width >= 769) {
       assert(await page.evaluate(() => {
         const rects = [...document.querySelectorAll('.site-logo a,.desktop-nav a')].map(el => el.getBoundingClientRect());
         return rects.slice(1).every((rect, i) => rect.left >= rects[i].right);
       }), 'Navigation overlaps at ' + width);
     }
-    await page.click(nav + ' a[href="/filmbench"]');
+    await page.click(nav + ' a[href="/benchmarking"]');
+    await page.waitForSelector('main a[href="/classbench"]');
+    await page.click('main a[href="/classbench"]');
+    await page.waitForSelector('main a[href="/classbench"][aria-current]');
+    assert.match(await page.$eval('main', el => el.innerText), /150 synthetic reports/);
+    assert(!/CB(?:50|150)-\d{3}|cases\.jsonl|comparison\.csv/.test(await page.content()));
+    assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
+    await page.click('main a[href="/filmbench"]');
     await page.waitForSelector('#method');
     assert.equal(await page.title(), 'FilmBench | Blood film AI benchmark | Haem.io');
     const headings = await page.$$eval('thead th', cells => cells.map(c => c.textContent));

@@ -1,3 +1,4 @@
+import BenchmarkNav from '../benchmarking/BenchmarkNav';
 import Leaderboard from './Leaderboard';
 import pilot from './pilot.json';
 import styles from './FilmBench.module.css';
@@ -23,6 +24,7 @@ export default function FilmBench() {
   return (
     <article className={styles.page}>
       <div className={styles.wrap}>
+        <BenchmarkNav current="FilmBench" />
         <div className={styles.top}>
           <span className={styles.kicker}>Research pilot · Results as of <time dateTime={pilot.date}>{date}</time></span>
           <h1>FilmBench</h1>

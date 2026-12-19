@@ -11,7 +11,7 @@ const ROUTES = [
   '/source-docs',
   '/methodology',
   '/validation-evidence',
-  '/filmbench',
+  '/benchmarking', '/filmbench', '/classbench',
   '/tools',
   '/products',
   '/vision',

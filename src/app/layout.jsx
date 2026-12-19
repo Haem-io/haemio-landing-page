@@ -78,7 +78,7 @@ export default function RootLayout({ children }) {
               <ul>
                 <li><Link href="/#projects">Ecosystem</Link></li>
                 <li><Link href="/clinical-trials">Clinical trials</Link></li>
-                <li><Link href="/filmbench">FilmBench</Link></li>
+                <li><Link href="/benchmarking">Benchmarking</Link></li>
                 <li><Link href="/articles">Articles</Link></li>
                 <li><Link href="/team">Team</Link></li>
                 <li><Link className="header-login" href="/products">Sign in</Link></li>

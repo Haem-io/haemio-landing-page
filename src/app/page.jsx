@@ -43,14 +43,14 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <Ecosystem />
-      <section className={styles.teaser} aria-labelledby="filmbench-title">
+      <section className={styles.teaser} aria-labelledby="benchmarking-title">
         <div className={styles.wrap}>
           <div>
-            <span className={styles.kicker}>Research · FilmBench</span>
-            <h2 id="filmbench-title">How well can AI read a blood film?</h2>
-            <p>Compare which models found more blasts and how often they flagged other cells.</p>
+            <span className={styles.kicker}>Research · Benchmarking</span>
+            <h2 id="benchmarking-title">How well can AI interpret blood films and reports?</h2>
+            <p>Explore FilmBench for blood cell images and ClassBench for AML and MDS reports.</p>
           </div>
-          <Link href="/filmbench">Explore FilmBench <span aria-hidden="true">↗</span></Link>
+          <Link href="/benchmarking">Explore benchmarks <span aria-hidden="true">↗</span></Link>
         </div>
       </section>
     </div>

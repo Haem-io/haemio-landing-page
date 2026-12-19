@@ -31,7 +31,7 @@ export default function MobileNav() {
         <ul>
           <li><Link href="/#projects" onClick={closeMenu}>Ecosystem</Link></li>
           <li><Link href="/clinical-trials" onClick={closeMenu}>Clinical trials</Link></li>
-          <li><Link href="/filmbench" onClick={closeMenu}>FilmBench</Link></li>
+          <li><Link href="/benchmarking" onClick={closeMenu}>Benchmarking</Link></li>
           <li><Link href="/articles" onClick={closeMenu}>Articles</Link></li>
           <li><Link href="/team" onClick={closeMenu}>Team</Link></li>
           <li><Link className="mobile-login" href="/products" onClick={closeMenu}>Sign in</Link></li>
