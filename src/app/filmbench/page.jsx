@@ -22,14 +22,14 @@ export default function FilmBench() {
         <div className={styles.top}>
           <span className={styles.kicker}>Research pilot · Results as of <time dateTime={pilot.date}>{date}</time></span>
           <h1>FilmBench</h1>
-          <p>How well can AI identify cells and choose a sharp view of a blood film? Compare the results and see how each model made its decisions.</p>
+          <p>We show AI models individual blood cells and compare their answers with published labels. A separate test asks them to choose the sharpest of three views.</p>
         </div>
         <Leaderboard results={pilot.results} />
         <div className={styles.notes}>
           <div>
-            <h2>What the pilot tested</h2>
-            <p>Each reader saw individual cell images or three views of the same cell. These trials do not measure how well a model searches a whole slide or interprets a patient’s film.</p>
-            <p>Several readers share a common model. The source labels await independent review. These exploratory results cannot support clinical decisions.</p>
+            <h2>How to interpret the results</h2>
+            <p>Each model sees the same cases for its test. We score each cell or set of views once. Only completed runs appear here. The test does not measure how well a model searches a whole slide or interprets a patient’s film.</p>
+            <p>The 200 cells came from 52 donor groups, but all 25 blasts came from just three. One extra blast found changes balanced accuracy by two percentage points. Several models share components. The source labels await independent review. These exploratory results cannot support clinical decisions.</p>
           </div>
           <div>
             <h2>Image sources</h2>

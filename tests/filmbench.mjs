@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import puppeteer from 'puppeteer';
 
-const origin = 'http://127.0.0.1:3108';
+const origin = 'http://127.0.0.1:' + (process.env.FILMBENCH_TEST_PORT || '3108');
 const browser = await puppeteer.launch({ channel: 'chrome', headless: true });
 try {
   for (const width of [1360, 770, 375]) {
@@ -24,10 +24,15 @@ try {
     await page.click(nav + ' a[href="/filmbench"]');
     await page.waitForSelector('#method');
     assert.equal(await page.title(), 'FilmBench | Blood film AI benchmark | Haem.io');
-    assert.equal(await page.$$eval('tbody tr', rows => rows.length), 5);
+    const headings = await page.$$eval('thead th', cells => cells.map(c => c.textContent));
+    assert.deepEqual(headings, ['Model', 'Blasts found', 'Blasts missed', 'False alarms', 'Balanced accuracy']);
+    const fovea = await page.$eval('tbody', body => [...body.rows].find(row => row.cells[0].innerText === 'Fovea 1')?.innerText);
+    assert.match(fovea, /19\/25\s+6\s+13\/175\s+84.3%/);
     for (const choice of [0, 1, 2]) {
       await page.click('main [role=group] button:nth-child(' + (choice + 1) + ')');
-      await page.waitForFunction(i => document.querySelectorAll('tbody tr').length === [5, 1, 2][i], {}, choice);
+      await page.waitForFunction(i => document.querySelectorAll('tbody tr').length >= [5, 1, 2][i] &&
+        document.querySelector('thead th:last-child').textContent === ['Balanced accuracy', 'Accuracy', 'Agreement'][i], {}, choice);
+      assert(!/other flags/i.test(await page.$eval('main', el => el.innerText)));
       for (const button of await page.$$('tbody button')) {
         await button.click();
         await page.waitForFunction(el => document.querySelector('#method h3').textContent === el.textContent, {}, button);

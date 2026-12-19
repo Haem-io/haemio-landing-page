@@ -6,31 +6,42 @@ import styles from './FilmBench.module.css';
 const tasks = {
   blast: {
     name: 'Blast detection', total: 25, metric: 'Balanced accuracy',
-    question: 'How many blasts did each reader flag?',
-    note: 'Of 200 cells from 52 donor groups, 25 were labelled as blasts. Those 25 came from just three groups. Balanced accuracy gives equal weight to finding blasts and correctly passing other cells.',
+    question: 'Which models found blasts and avoided false alarms?',
+    note: 'Of 200 cells, 25 were labelled as blasts (immature blood cells). The other 175 had different labels. A false alarm means the model called one of those 175 cells a blast.',
   },
   cells: {
     name: 'Cell identification', total: 200, metric: 'Accuracy',
     question: 'Can a model distinguish eight cell types?',
-    note: 'Each class contributes 25 images. The score counts exact matches to the published label. The specialist blast readers give a binary answer, so only the generalist took this test.',
+    note: 'For each of 200 images, the model picks one of eight cell types. Each type appears 25 times. Accuracy is the percentage of answers that match the published label. Specialists that only distinguish blasts from other cells sit this test out.',
   },
   focus: {
     name: 'Focus selection', total: 50, metric: 'Agreement',
     question: 'Which of three views looks sharpest?',
-    note: 'Each choice is compared with a sharpness calculation based on changes in brightness after smoothing. This measures agreement with a technical reference. Expert focus preferences may differ.',
+    note: 'Each of 50 sets shows the same cell at three focus settings in random order. The model picks one view. Agreement is the percentage of picks that match a computer measure of sharpness. A human expert might choose differently.',
   },
 };
 
 const methods = {
-  'Fovea 1': ['Specialist', 'A frozen vision transformer describes the whole crop and its central 5 × 5 patches. Several classifiers combine that information to score blasts against lymphocytes and other cells. The alert threshold was fixed before this run.'],
-  'Iris 1': ['Specialist', 'Iris compares features at the centre with features around the edge. During training its linear classifier was penalised for changing its answer when the centre or edge was blurred. This run used a single unblurred view.'],
-  'Duplex 3 pooled': ['Specialist', 'The reader rotates each crop through four quarter-turn positions and averages the features. A ranking model then scores the combined view against its fixed alert threshold.'],
-  'Duplex 3 add': ['Combined rule', 'This rule keeps every Fovea alert and adds any further alerts from Duplex 3 pooled. It reuses both readers. On this sample it added one alert on a reactive lymphocyte and found no additional blasts.'],
-  'SmolVLM 256M': ['Generalist', 'The model received one image and a fixed multiple-choice question. It selected the highest-scoring option letter. It chose B every time, so its score reflects the position of the answers.'],
-  'Noise-adjusted contrast': ['Focus algorithm', 'The algorithm subtracts two differently blurred versions of each view, corrects for image noise and scales by contrast. It chooses the highest score. Both the algorithm and the reference measure image detail.'],
+  'Fovea 1': ['Specialist', 'Fovea looks at the whole cell image and gives extra attention to its centre. It averages several predictions and calls a cell a blast if the combined score passes a threshold set before testing.'],
+  'Iris 1': ['Specialist', 'Iris compares the centre of the cell image with its edges. During training it learned to keep its answer consistent when either area was blurred. It saw one unblurred image in this test.'],
+  'Duplex 3 pooled': ['Specialist', 'Duplex looks at the same cell from four angles, a quarter turn apart. It combines details from all four views before deciding whether the cell is a blast.'],
+  'Duplex 3 add': ['Combined rule', 'This version calls a cell a blast if either Fovea or Duplex 3 pooled does. Compared with Fovea alone, it found no extra blasts and made one more false alarm on a reactive lymphocyte.'],
+  'SmolVLM 256M': ['Generalist', 'The model received one image and a fixed multiple-choice question. It selected the highest-scoring option letter. It always chose the second option. Its score depends on how often that option was correct.'],
+  'Noise-adjusted contrast': ['Focus algorithm', 'The algorithm compares two levels of blur to estimate how much fine detail each view contains. It adjusts for noise and contrast, then picks the view with the most detail. The reference measure also favours fine detail.'],
 };
 
+const modelNames = {
+  'openai/gpt-6.3-astra': 'GPT-6.3 Astra',
+  'anthropic/claude-opus-5.5': 'Claude Opus 5.5',
+  'google/gemini-helium': 'Gemini Helium',
+};
+
+function displayName(model) {
+  return modelNames[model.replace(' [schema-v1]', '')] || model;
+}
+
 function method(model) {
+  if (model.endsWith(' [schema-v1]')) return ['Generalist · OpenRouter', 'The model saw one image and a fixed list of choices. We required a single answer in a structured response, with low reasoning effort and a 1,536-token limit. Each image received one attempt.'];
   if (methods[model]) return methods[model];
   return model.includes('/')
     ? ['Generalist · OpenRouter', 'The model received a single image and a fixed question. It had to return one option letter without examples or retries.']
@@ -65,6 +76,8 @@ export default function Leaderboard({ results }) {
   const rows = results.filter(row => row.task === key).sort((a, b) => score(b) - score(a));
   const selected = rows.find(row => row.model === name) || rows[0];
   const [type, text] = method(selected.model);
+  const missed = task.total - selected.hits;
+  const percent = (a, b) => (100 * a / b).toFixed(1) + '%';
   return (
     <>
       <div className={styles.chooser} role="group" aria-label="Choose a benchmark">
@@ -77,35 +90,46 @@ export default function Leaderboard({ results }) {
         <div>
           <h2>{task.question}</h2>
           <p>{task.note}</p>
+          {blast && <p className={styles.explanation}><strong>Balanced accuracy</strong> averages two percentages, giving equal weight to finding blasts and correctly ruling them out. A model that never calls a cell a blast scores 50%.</p>}
           <table aria-label={task.name + ' leaderboard'}>
             <thead><tr>
-              <th scope="col">Reader</th><th scope="col">{blast ? 'Blasts flagged' : 'Matches'}</th>
-              {blast && <th scope="col">Other flags</th>}
+              <th scope="col">Model</th>
+              <th scope="col">{blast ? 'Blasts found' : key === 'focus' ? 'Matching views' : 'Correct cells'}</th>
+              <th scope="col">{blast ? 'Blasts missed' : key === 'focus' ? 'Different choices' : 'Incorrect cells'}</th>
+              {blast && <th scope="col">False alarms</th>}
               <th scope="col">{task.metric}</th>
             </tr></thead>
             <tbody>{rows.map(row => (
               <tr key={row.model} data-active={selected === row}>
                 <th scope="row">
                   <button type="button" aria-pressed={selected === row} aria-controls="method"
-                    onClick={() => setName(row.model)}>{row.model}</button>
+                    onClick={() => setName(row.model)}>{displayName(row.model)}</button>
                 </th>
                 <td>{row.hits}/{task.total}</td>
+                <td>{task.total - row.hits}</td>
                 {blast && <td>{row.other}/175</td>}
                 <td>{(score(row) * 100).toFixed(1)}%</td>
               </tr>
             ))}</tbody>
           </table>
-          <small>{rows.length > 1 && 'Select a reader to explore its method. '}{blast && 'Other flags are alerts on cells labelled as something other than a blast.'}</small>
+          <small>{rows.length > 1 ? 'Select a model to see its results and how it works.' : 'Only one model has completed this test.'} {blast && 'Each dot represents one cell. Green shows blasts found and orange shows false alarms.'}</small>
         </div>
         <aside id="method" className={styles.method} aria-live="polite">
-          <span className={styles.kicker}>{type} · Method</span>
-          <h3>{selected.model}</h3>
-          <Dots count={selected.hits} total={task.total} label={blast ? 'Blasts flagged' : 'Reference matches'} />
-          {blast && <Dots count={selected.other} total={175} label="Other cells flagged" warning />}
+          <span className={styles.kicker}>{type}</span>
+          <h3>{displayName(selected.model)}</h3>
+          <p className={styles.summary}>{blast
+            ? `Found ${selected.hits} of 25 blasts, missed ${missed} and raised ${selected.other} false alarms among the 175 remaining cells.`
+            : key === 'cells'
+              ? `Identified ${selected.hits} of 200 cells correctly and gave the wrong cell type for ${missed}.`
+              : `Chose the same view as the sharpness calculation in ${selected.hits} of 50 sets and a different view in ${missed}.`}</p>
+          <Dots count={selected.hits} total={task.total} label={blast ? 'Blasts found' : key === 'cells' ? 'Correct answers' : 'Matching views'} />
+          {blast && <Dots count={selected.other} total={175} label="False alarms" warning />}
+          {blast && <p className={styles.breakdown}>Found {percent(selected.hits, 25)} of blasts and correctly ruled out {175 - selected.other} of 175 other cells ({percent(175 - selected.other, 175)}). The average is <strong>{percent(score(selected), 1)}</strong>.</p>}
+          <h4>How it works</h4>
           <p>{text}</p>
           {blast && <p>{type.startsWith('Generalist')
-            ? 'Only a “blast” answer on the eight-class task counts as an alert here.'
-            : 'The specialists classified preselected 128 × 128 pixel crops.'}</p>}
+            ? 'We counted a “blast” answer in cell identification as a positive result. The model did not take a separate blast test.'
+            : 'Each specialist saw a 128 × 128 pixel image of a cell selected in advance.'}</p>}
         </aside>
       </div>
     </>
