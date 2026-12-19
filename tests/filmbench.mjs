@@ -26,19 +26,24 @@ try {
     assert.equal(await page.title(), 'FilmBench | Blood film AI benchmark | Haem.io');
     const headings = await page.$$eval('thead th', cells => cells.map(c => c.textContent));
     assert.deepEqual(headings, ['Model', 'Blasts found', 'Blasts missed', 'False alarms', 'Balanced accuracy']);
-    const fovea = await page.$eval('tbody', body => [...body.rows].find(row => row.cells[0].innerText === 'Fovea 1')?.innerText);
+    const fovea = await page.$eval('tbody', body => [...body.rows].find(row => row.cells[0].innerText === 'OpenMorph')?.innerText);
     assert.match(fovea, /19\/25\s+6\s+13\/175\s+84.3%/);
     for (const choice of [0, 1, 2]) {
       await page.click('main [role=group] button:nth-child(' + (choice + 1) + ')');
-      await page.waitForFunction(i => document.querySelectorAll('tbody tr').length === [9, 5, 6][i] &&
+      await page.waitForFunction(i => document.querySelectorAll('tbody tr').length === [6, 5, 6][i] &&
         document.querySelector('thead th:last-child').textContent === ['Balanced accuracy', 'Accuracy', 'Agreement'][i], {}, choice);
       assert(!/other flags/i.test(await page.$eval('main', el => el.innerText)));
       const names = await page.$$eval('tbody button', nodes => nodes.map(n => n.textContent));
+      assert.equal(names.filter(name => name === 'OpenMorph').length, choice === 0 ? 1 : 0);
+      assert(!names.some(name => /Iris|Duplex|Fovea/.test(name)));
       for (const model of ['Gemini 4 Neon', 'Gemini Helium', 'GPT-6.3 Astra', 'Claude Opus 5.5']) {
         assert(names.includes(model), model + ' missing from benchmark ' + choice);
       }
       for (const button of await page.$$('tbody button')) {
         await button.click();
+        if (await button.evaluate(el => el.textContent === 'OpenMorph')) {
+          await page.waitForFunction(() => document.querySelector('#method').innerText.includes('Fovea 1'));
+        }
         await page.waitForFunction(el => document.querySelector('#method h3').textContent === el.textContent, {}, button);
       }
       assert(await page.evaluate(() => {

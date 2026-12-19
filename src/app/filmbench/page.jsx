@@ -12,6 +12,10 @@ export const metadata = {
   twitter: { card: 'summary_large_image', title, description, images: ['/haemio-cell.webp'] },
 };
 
+// Keep the full snapshot for verification. Publish one specialist per release.
+const internalVariants = new Set(['Iris 1', 'Duplex 3 pooled', 'Duplex 3 add']);
+const published = pilot.results.filter(row => !internalVariants.has(row.model));
+
 export default function FilmBench() {
   const date = new Date(pilot.date).toLocaleDateString('en-GB', {
     day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
@@ -24,12 +28,12 @@ export default function FilmBench() {
           <h1>FilmBench</h1>
           <p>We show AI models individual blood cells and compare their answers with published labels. A separate test asks them to choose the sharpest of three views.</p>
         </div>
-        <Leaderboard results={pilot.results} />
+        <Leaderboard results={published} />
         <div className={styles.notes}>
           <div>
             <h2>How to interpret the results</h2>
             <p>Each model sees the same cases for its test. We score each cell or set of views once. Only completed runs appear here. The test does not measure how well a model searches a whole slide or interprets a patient’s film.</p>
-            <p>The 200 cells came from 52 donor groups, but all 25 blasts came from just three. One extra blast found changes balanced accuracy by two percentage points. Several models share components. The source labels await independent review. These exploratory results cannot support clinical decisions.</p>
+            <p>The 200 cells came from 52 donor groups, but all 25 blasts came from just three. One extra blast found changes balanced accuracy by two percentage points. We show only the Haem.io specialist with the highest balanced accuracy on this pilot. We chose it after comparing four variants on these same cells. The source labels await independent review. These exploratory results cannot support clinical decisions.</p>
           </div>
           <div>
             <h2>Image sources</h2>

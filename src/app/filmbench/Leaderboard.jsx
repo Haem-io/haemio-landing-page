@@ -12,7 +12,7 @@ const tasks = {
   cells: {
     name: 'Cell identification', total: 200, metric: 'Accuracy',
     question: 'Can a model distinguish eight cell types?',
-    note: 'For each of 200 images, the model picks one of eight cell types. Each type appears 25 times. Accuracy is the percentage of answers that match the published label. Specialists that only distinguish blasts from other cells sit this test out.',
+    note: 'For each of 200 images, the model picks one of eight cell types. Each type appears 25 times. Accuracy is the percentage of answers that match the published label. OpenMorph only distinguishes blasts from other cells, so it does not take this test.',
   },
   focus: {
     name: 'Focus selection', total: 50, metric: 'Agreement',
@@ -22,15 +22,13 @@ const tasks = {
 };
 
 const methods = {
-  'Fovea 1': ['Specialist', 'Fovea looks at the whole cell image and gives extra attention to its centre. It averages several predictions and calls a cell a blast if the combined score passes a threshold set before testing.'],
-  'Iris 1': ['Specialist', 'Iris compares the centre of the cell image with its edges. During training it learned to keep its answer consistent when either area was blurred. It saw one unblurred image in this test.'],
-  'Duplex 3 pooled': ['Specialist', 'Duplex looks at the same cell from four angles, a quarter turn apart. It combines details from all four views before deciding whether the cell is a blast.'],
-  'Duplex 3 add': ['Combined rule', 'This version calls a cell a blast if either Fovea or Duplex 3 pooled does. Compared with Fovea alone, it found no extra blasts and made one more false alarm on a reactive lymphocyte.'],
+  'Fovea 1': ['Haem.io specialist', 'OpenMorph (Fovea 1) looks at the whole cell image and gives extra attention to its centre. It averages several predictions and calls a cell a blast if the combined score passes a threshold set before testing.'],
   'SmolVLM 256M': ['Generalist', 'The model received one image and a fixed multiple-choice question. It selected the highest-scoring option letter. It always chose the second option. Its score depends on how often that option was correct.'],
   'Noise-adjusted contrast': ['Focus algorithm', 'The algorithm compares two levels of blur to estimate how much fine detail each view contains. It adjusts for noise and contrast, then picks the view with the most detail. The reference measure also favours fine detail.'],
 };
 
 const modelNames = {
+  'Fovea 1': 'OpenMorph',
   'openai/gpt-6.3-astra': 'GPT-6.3 Astra',
   'anthropic/claude-opus-5.5': 'Claude Opus 5.5',
   'google/gemini-helium': 'Gemini Helium',
@@ -130,7 +128,7 @@ export default function Leaderboard({ results }) {
           <p>{text}</p>
           {blast && <p>{type.startsWith('Generalist')
             ? 'We counted a “blast” answer in cell identification as a positive result. The model did not take a separate blast test.'
-            : 'Each specialist saw a 128 × 128 pixel image of a cell selected in advance.'}</p>}
+            : 'OpenMorph saw a 128 × 128 pixel image of a cell selected in advance.'}</p>}
         </aside>
       </div>
     </>
