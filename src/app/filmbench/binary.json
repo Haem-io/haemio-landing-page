@@ -1,6 +1,12 @@
 [
   {
     "task": "blast",
+    "model": "OpenMorph + GPT",
+    "hits": 24,
+    "other": 34
+  },
+  {
+    "task": "blast",
     "model": "Fovea 1",
     "hits": 19,
     "other": 13

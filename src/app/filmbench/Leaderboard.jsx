@@ -21,7 +21,9 @@ const tasks = {
   },
 };
 
+const combined = 'OpenMorph + GPT';
 const methods = {
+  [combined]: ['Exploratory combination', 'We combined the separate answers from OpenMorph (Fovea 1) and GPT-6.3 Astra. If either called a cell a blast, we counted it once, even when both agreed. Both found 15 blasts, OpenMorph alone found 4 and GPT alone found 5. They shared 3 false alarms.'],
   'Fovea 1': ['Haem.io specialist', 'OpenMorph (Fovea 1) looks at the whole cell image and gives extra attention to its centre. It averages several predictions and calls a cell a blast if the combined score passes a threshold set before testing.'],
   'SmolVLM 256M': ['Generalist', 'The model received one image and a fixed multiple-choice question. It selected the highest-scoring option letter. It always chose the second option. Its score depends on how often that option was correct.'],
   'Noise-adjusted contrast': ['Focus algorithm', 'The algorithm compares two levels of blur to estimate how much fine detail each view contains. It adjusts for noise and contrast, then picks the view with the most detail. The reference measure also favours fine detail.'],
@@ -112,6 +114,15 @@ export default function Leaderboard({ results }) {
             ))}</tbody>
           </table>
           <small>{rows.length > 1 ? 'Select a model to see its results and how it works.' : 'Only one model has completed this test.'} {blast && 'Each dot represents one cell. Green shows blasts found and orange shows false alarms.'}</small>
+          {blast && <div className={styles.tradeoff}>
+            <h3>What changes when we combine OpenMorph and GPT?</h3>
+            <p>We flag a cell if <strong>either model</strong> calls it a blast. That caught 24 of 25 blasts, but also flagged 34 of 175 other cells (19.4%).</p>
+            <ul>
+              <li>Compared with OpenMorph alone, we found <strong>5 more blasts</strong> and raised <strong>21 more false alarms</strong>.</li>
+              <li>Compared with GPT alone, we found <strong>4 more blasts</strong> and raised <strong>10 more false alarms</strong>.</li>
+            </ul>
+            <p>We tried this rule after seeing the individual results. It still needs testing on new cases.</p>
+          </div>}
         </div>
         <aside id="method" className={styles.method} aria-live="polite">
           <span className={styles.kicker}>{type}</span>
@@ -126,7 +137,7 @@ export default function Leaderboard({ results }) {
           {blast && <p className={styles.breakdown}>Found {percent(selected.hits, 25)} of blasts and correctly ruled out {175 - selected.other} of 175 other cells ({percent(175 - selected.other, 175)}). The average is <strong>{percent(score(selected), 1)}</strong>.</p>}
           <h4>How it works</h4>
           <p>{text}</p>
-          {blast && <p>{type.startsWith('Generalist')
+          {blast && selected.model !== combined && <p>{type.startsWith('Generalist')
             ? 'For each 368 × 368 pixel image we asked “Is the central target a blast?” The two choices were “Blast” and “Not a blast”. We scored these answers separately from the eight cell types.'
             : 'OpenMorph used the same images resized to 128 × 128 pixels. It classified each cell directly as a blast or a non-blast.'}</p>}
         </aside>

@@ -37,6 +37,7 @@ try {
     assert.deepEqual(headings, ['Model', 'Blasts found', 'Blasts missed', 'False alarms', 'Balanced accuracy']);
     const scores = await page.$$eval('tbody tr', rows => rows.map(row => [...row.cells].map(cell => cell.textContent)));
     assert.deepEqual(scores, [
+      ['OpenMorph + GPT', '24/25', '1', '34/175', '88.3%'],
       ['OpenMorph', '19/25', '6', '13/175', '84.3%'],
       ['GPT-6.3 Astra', '20/25', '5', '24/175', '83.1%'],
       ['Claude Opus 5.5', '11/25', '14', '16/175', '67.4%'],
@@ -45,10 +46,15 @@ try {
     ]);
     for (const choice of [0, 1, 2]) {
       await page.click('main [role=group] button:nth-child(' + (choice + 1) + ')');
-      await page.waitForFunction(i => document.querySelectorAll('tbody tr').length === [5, 5, 6][i] &&
+      await page.waitForFunction(i => document.querySelectorAll('tbody tr').length === [6, 5, 6][i] &&
         document.querySelector('thead th:last-child').textContent === ['Balanced accuracy', 'Accuracy', 'Agreement'][i], {}, choice);
       assert(!/other flags/i.test(await page.$eval('main', el => el.innerText)));
       const names = await page.$$eval('tbody button', nodes => nodes.map(n => n.textContent));
+      assert.equal(names.includes('OpenMorph + GPT'), choice === 0);
+      const content = await page.$eval('main', el => el.innerText);
+      for (const detail of ['either model', '19.4%', '5 more blasts', '21 more false alarms', '4 more blasts', '10 more false alarms']) {
+        assert.equal(content.includes(detail), choice === 0, detail);
+      }
       assert.equal(names.filter(name => name === 'OpenMorph').length, choice === 0 ? 1 : 0);
       assert(!names.some(name => /Iris|Duplex|Fovea/.test(name)));
       for (const model of ['Gemini 4 Neon', 'Gemini Helium', 'GPT-6.3 Astra', 'Claude Opus 5.5']) {
@@ -58,6 +64,12 @@ try {
         await button.click();
         if (await button.evaluate(el => el.textContent === 'OpenMorph')) {
           await page.waitForFunction(() => document.querySelector('#method').innerText.includes('Fovea 1'));
+        } else if (await button.evaluate(el => el.textContent === 'OpenMorph + GPT')) {
+          await page.waitForFunction(() => document.querySelector('#method h3').textContent === 'OpenMorph + GPT');
+          const method = await page.$eval('#method', el => el.innerText);
+          assert.match(method, /GPT-6\.3 Astra/);
+          assert.match(method, /counted it once/);
+          assert(!method.includes('resized to'));
         } else if (choice === 0) {
           await page.waitForFunction(() => document.querySelector('#method').innerText.includes('Is the central target a blast?'));
         }
