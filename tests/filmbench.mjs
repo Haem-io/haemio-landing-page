@@ -33,11 +33,17 @@ try {
     assert.equal(await page.title(), 'FilmBench | Blood film AI benchmark | Haem.io');
     const headings = await page.$$eval('thead th', cells => cells.map(c => c.textContent));
     assert.deepEqual(headings, ['Model', 'Blasts found', 'Blasts missed', 'False alarms', 'Balanced accuracy']);
-    const fovea = await page.$eval('tbody', body => [...body.rows].find(row => row.cells[0].innerText === 'OpenMorph')?.innerText);
-    assert.match(fovea, /19\/25\s+6\s+13\/175\s+84.3%/);
+    const scores = await page.$$eval('tbody tr', rows => rows.map(row => [...row.cells].map(cell => cell.textContent)));
+    assert.deepEqual(scores, [
+      ['OpenMorph', '19/25', '6', '13/175', '84.3%'],
+      ['GPT-6.3 Astra', '20/25', '5', '24/175', '83.1%'],
+      ['Claude Opus 5.5', '11/25', '14', '16/175', '67.4%'],
+      ['Gemini 4 Neon', '7/25', '18', '2/175', '63.4%'],
+      ['Gemini Helium', '2/25', '23', '1/175', '53.7%'],
+    ]);
     for (const choice of [0, 1, 2]) {
       await page.click('main [role=group] button:nth-child(' + (choice + 1) + ')');
-      await page.waitForFunction(i => document.querySelectorAll('tbody tr').length === [6, 5, 6][i] &&
+      await page.waitForFunction(i => document.querySelectorAll('tbody tr').length === [5, 5, 6][i] &&
         document.querySelector('thead th:last-child').textContent === ['Balanced accuracy', 'Accuracy', 'Agreement'][i], {}, choice);
       assert(!/other flags/i.test(await page.$eval('main', el => el.innerText)));
       const names = await page.$$eval('tbody button', nodes => nodes.map(n => n.textContent));
@@ -50,6 +56,8 @@ try {
         await button.click();
         if (await button.evaluate(el => el.textContent === 'OpenMorph')) {
           await page.waitForFunction(() => document.querySelector('#method').innerText.includes('Fovea 1'));
+        } else if (choice === 0) {
+          await page.waitForFunction(() => document.querySelector('#method').innerText.includes('Is the central target a blast?'));
         }
         await page.waitForFunction(el => document.querySelector('#method h3').textContent === el.textContent, {}, button);
       }

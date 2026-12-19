@@ -7,7 +7,7 @@ const tasks = {
   blast: {
     name: 'Blast detection', total: 25, metric: 'Balanced accuracy',
     question: 'Which models found blasts and avoided false alarms?',
-    note: 'Of 200 cells, 25 were labelled as blasts (immature blood cells). The other 175 had different labels. A false alarm means the model called one of those 175 cells a blast.',
+    note: 'All models saw the same 200 cells and classified each as a blast or a non-blast. The published labels identify 25 as blasts (immature blood cells). A false alarm means the model called one of the other 175 cells a blast.',
   },
   cells: {
     name: 'Cell identification', total: 200, metric: 'Accuracy',
@@ -127,8 +127,8 @@ export default function Leaderboard({ results }) {
           <h4>How it works</h4>
           <p>{text}</p>
           {blast && <p>{type.startsWith('Generalist')
-            ? 'We counted a “blast” answer in cell identification as a positive result. The model did not take a separate blast test.'
-            : 'OpenMorph saw a 128 × 128 pixel image of a cell selected in advance.'}</p>}
+            ? 'For each 368 × 368 pixel image we asked “Is the central target a blast?” The two choices were “Blast” and “Not a blast”. We scored these answers separately from the eight cell types.'
+            : 'OpenMorph used the same images resized to 128 × 128 pixels. It classified each cell directly as a blast or a non-blast.'}</p>}
         </aside>
       </div>
     </>

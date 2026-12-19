@@ -1,5 +1,6 @@
 import BenchmarkNav from '../benchmarking/BenchmarkNav';
 import Leaderboard from './Leaderboard';
+import binary from './binary.json';
 import pilot from './pilot.json';
 import styles from './FilmBench.module.css';
 
@@ -13,9 +14,9 @@ export const metadata = {
   twitter: { card: 'summary_large_image', title, description, images: ['/haemio-cell.webp'] },
 };
 
-// Keep the full snapshot for verification. Publish one specialist per release.
-const internalVariants = new Set(['Iris 1', 'Duplex 3 pooled', 'Duplex 3 add']);
-const published = pilot.results.filter(row => !internalVariants.has(row.model));
+// The original snapshot includes blast calls inferred from eight-way answers.
+// Only dedicated binary runs belong on the blast leaderboard.
+const published = [...binary, ...pilot.results.filter(row => row.task !== 'blast')];
 
 export default function FilmBench() {
   const date = new Date(pilot.date).toLocaleDateString('en-GB', {

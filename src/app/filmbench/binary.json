@@ -1,0 +1,32 @@
+[
+  {
+    "task": "blast",
+    "model": "Fovea 1",
+    "hits": 19,
+    "other": 13
+  },
+  {
+    "task": "blast",
+    "model": "openai/gpt-6.3-astra [schema-v1]",
+    "hits": 20,
+    "other": 24
+  },
+  {
+    "task": "blast",
+    "model": "anthropic/claude-opus-5.5 [schema-v1]",
+    "hits": 11,
+    "other": 16
+  },
+  {
+    "task": "blast",
+    "model": "google/gemini-4-neon [schema-v1]",
+    "hits": 7,
+    "other": 2
+  },
+  {
+    "task": "blast",
+    "model": "google/gemini-helium [schema-v1]",
+    "hits": 2,
+    "other": 1
+  }
+]
