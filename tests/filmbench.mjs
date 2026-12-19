@@ -31,6 +31,8 @@ try {
     await page.click('main a[href="/filmbench"]');
     await page.waitForSelector('#method');
     assert.equal(await page.title(), 'FilmBench | Blood film AI benchmark | Haem.io');
+    assert(await page.$('main a[href="https://github.com/Haem-io/filmbench"]'));
+    assert(await page.$('main a[href="https://github.com/Haem-io/filmbench/blob/main/LICENSE"]'));
     const headings = await page.$$eval('thead th', cells => cells.map(c => c.textContent));
     assert.deepEqual(headings, ['Model', 'Blasts found', 'Blasts missed', 'False alarms', 'Balanced accuracy']);
     const scores = await page.$$eval('tbody tr', rows => rows.map(row => [...row.cells].map(cell => cell.textContent)));

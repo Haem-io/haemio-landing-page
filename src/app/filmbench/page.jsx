@@ -39,6 +39,9 @@ export default function FilmBench() {
             <p>The 200 cells came from 52 donor groups, but all 25 blasts came from just three. One extra blast found changes balanced accuracy by two percentage points. We show only the Haem.io specialist with the highest balanced accuracy on this pilot. We chose it after comparing four variants on these same cells. The source labels await independent review. These exploratory results cannot support clinical decisions.</p>
           </div>
           <div>
+            <h2>Try FilmBench locally</h2>
+            <p><a href="https://github.com/Haem-io/filmbench">Get the code and practice kit on GitHub</a> to run a virtual microscope, test a local model and score synthetic examples. Practice scores stay on your computer. The research images and model weights are separate.</p>
+            <p>The code is available under <a href="https://github.com/Haem-io/filmbench/blob/main/LICENSE">PolyForm Noncommercial 1.0.0</a>. For commercial use outside those terms, <a href="mailto:robert.lee@haem.io?subject=FilmBench%20commercial%20licence">request a commercial licence</a>.</p>
             <h2>Image sources</h2>
             <p><a href="https://doi.org/10.5281/zenodo.17333317">KU-Optofil · Yarıkan et al.</a> We converted the images to RGB PNG and selected 25 cells in each of eight classes from the donor-grouped test split. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
             <p><a href="https://doi.org/10.6084/m9.figshare.26781052.v1">Multi-focus white blood cells · Park et al.</a> We combined three focal planes in shuffled order for each of 50 slide groups. Donor independence is unknown. <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></p>
