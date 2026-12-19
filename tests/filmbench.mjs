@@ -30,9 +30,13 @@ try {
     assert.match(fovea, /19\/25\s+6\s+13\/175\s+84.3%/);
     for (const choice of [0, 1, 2]) {
       await page.click('main [role=group] button:nth-child(' + (choice + 1) + ')');
-      await page.waitForFunction(i => document.querySelectorAll('tbody tr').length >= [5, 1, 2][i] &&
+      await page.waitForFunction(i => document.querySelectorAll('tbody tr').length === [9, 5, 6][i] &&
         document.querySelector('thead th:last-child').textContent === ['Balanced accuracy', 'Accuracy', 'Agreement'][i], {}, choice);
       assert(!/other flags/i.test(await page.$eval('main', el => el.innerText)));
+      const names = await page.$$eval('tbody button', nodes => nodes.map(n => n.textContent));
+      for (const model of ['Gemini 4 Neon', 'Gemini Helium', 'GPT-6.3 Astra', 'Claude Opus 5.5']) {
+        assert(names.includes(model), model + ' missing from benchmark ' + choice);
+      }
       for (const button of await page.$$('tbody button')) {
         await button.click();
         await page.waitForFunction(el => document.querySelector('#method h3').textContent === el.textContent, {}, button);

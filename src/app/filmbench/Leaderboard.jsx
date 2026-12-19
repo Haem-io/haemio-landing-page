@@ -34,6 +34,7 @@ const modelNames = {
   'openai/gpt-6.3-astra': 'GPT-6.3 Astra',
   'anthropic/claude-opus-5.5': 'Claude Opus 5.5',
   'google/gemini-helium': 'Gemini Helium',
+  'google/gemini-4-neon': 'Gemini 4 Neon',
 };
 
 function displayName(model) {
@@ -41,7 +42,7 @@ function displayName(model) {
 }
 
 function method(model) {
-  if (model.endsWith(' [schema-v1]')) return ['Generalist · OpenRouter', 'The model saw one image and a fixed list of choices. We required a single answer in a structured response, with low reasoning effort and a 1,536-token limit. Each image received one attempt.'];
+  if (model.endsWith(' [schema-v1]')) return ['Generalist · OpenRouter', 'The model saw one image and a fixed list of choices. We requested low reasoning effort and one answer letter in a structured response, with a 1,536-token limit. We kept the first valid answer and retried temporary service failures.'];
   if (methods[model]) return methods[model];
   return model.includes('/')
     ? ['Generalist · OpenRouter', 'The model received a single image and a fixed question. It had to return one option letter without examples or retries.']
