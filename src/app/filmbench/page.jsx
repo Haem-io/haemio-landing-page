@@ -36,7 +36,7 @@ export default function FilmBench() {
           <div>
             <h2>How to interpret the results</h2>
             <p>Each model sees the same cases for its test. We score each cell or set of views once. Only completed runs appear here. The test does not measure how well a model searches a whole slide or interprets a patient’s film.</p>
-            <p>The 200 cells came from 52 donor groups, but all 25 blasts came from just three. One extra blast found changes balanced accuracy by two percentage points. We show only the Haem.io specialist with the highest balanced accuracy on this pilot. We chose it after comparing four variants on these same cells. The source labels await independent review. These exploratory results cannot support clinical decisions.</p>
+            <p>The 200 cells came from 52 donor groups, but all 25 blasts came from just three. One extra blast found changes balanced accuracy by two percentage points. We compared the specialist settings on the same cells using thresholds set before this run. Mantle 11 and Prism 9B each found two additional blasts at the sensitive setting. Both extra blasts came from one donor group. The source labels await independent review. These exploratory results cannot support clinical decisions.</p>
           </div>
           <div>
             <h2>Try FilmBench locally</h2>

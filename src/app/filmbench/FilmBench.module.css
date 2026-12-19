@@ -84,3 +84,11 @@
 .tradeoff p, .tradeoff ul { font-size:14px; line-height:1.55; margin:10px 0 0; }
 .tradeoff ul { padding-left:18px; list-style:disc; }
 .tradeoff li + li { margin-top:6px; }
+
+.results .retest { font-size:14px; margin-top:12px; }
+.retest a, .back { color:#006652; text-decoration:underline; text-underline-offset:3px; }
+.method, .results table { scroll-margin-top:100px; }
+.back { display:none; }
+@media(max-width:950px) {
+  .back { display:inline-block; color:#a0e7d0; font-size:14px; margin-top:16px; }
+}

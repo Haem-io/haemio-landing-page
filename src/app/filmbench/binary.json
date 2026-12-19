@@ -34,5 +34,85 @@
     "model": "google/gemini-helium [schema-v1]",
     "hits": 2,
     "other": 1
+  },
+  {
+    "task": "blast",
+    "model": "Relay 8C · Standalone",
+    "hits": 19,
+    "other": 16,
+    "family": "Relay 8C",
+    "setting": "Standalone"
+  },
+  {
+    "task": "blast",
+    "model": "Prism 9B · Strict",
+    "hits": 20,
+    "other": 18,
+    "family": "Prism 9B",
+    "setting": "Strict"
+  },
+  {
+    "task": "blast",
+    "model": "Prism 9B · Sensitive",
+    "hits": 21,
+    "other": 19,
+    "family": "Prism 9B",
+    "setting": "Sensitive"
+  },
+  {
+    "task": "blast",
+    "model": "Prism 9B · Conservative",
+    "hits": 19,
+    "other": 13,
+    "family": "Prism 9B",
+    "setting": "Conservative"
+  },
+  {
+    "task": "blast",
+    "model": "Ruby 10 · Strict",
+    "hits": 20,
+    "other": 16,
+    "family": "Ruby 10",
+    "setting": "Strict"
+  },
+  {
+    "task": "blast",
+    "model": "Ruby 10 · Sensitive",
+    "hits": 20,
+    "other": 17,
+    "family": "Ruby 10",
+    "setting": "Sensitive"
+  },
+  {
+    "task": "blast",
+    "model": "Ruby 10 · Conservative",
+    "hits": 20,
+    "other": 14,
+    "family": "Ruby 10",
+    "setting": "Conservative"
+  },
+  {
+    "task": "blast",
+    "model": "Mantle 11 · Strict",
+    "hits": 20,
+    "other": 17,
+    "family": "Mantle 11",
+    "setting": "Strict"
+  },
+  {
+    "task": "blast",
+    "model": "Mantle 11 · Sensitive",
+    "hits": 21,
+    "other": 18,
+    "family": "Mantle 11",
+    "setting": "Sensitive"
+  },
+  {
+    "task": "blast",
+    "model": "Mantle 11 · Conservative",
+    "hits": 19,
+    "other": 14,
+    "family": "Mantle 11",
+    "setting": "Conservative"
   }
 ]

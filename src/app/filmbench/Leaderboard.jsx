@@ -41,7 +41,22 @@ function displayName(model) {
   return modelNames[model.replace(' [schema-v1]', '')] || model;
 }
 
-function method(model) {
+const readers = {
+  'Prism 9B': 'Prism compares the centre of the cell with the surrounding ring and the whole image.',
+  'Ruby 10': 'Ruby magnifies the centre and compares fine and coarse texture using the green channel.',
+  'Mantle 11': 'Mantle learned to give consistent answers when the area around the cell centre was blurred during training.',
+};
+
+const thresholds = {
+  Sensitive: 'We set the threshold to retain at least 95% of the additional blasts proposed by Relay in calibration.',
+  Strict: 'The score must exceed the highest score among the non-blasts that Relay alone flagged in calibration.',
+  Conservative: 'The score must exceed the highest score of any non-blast in the calibration set, including cells Relay did not flag.',
+};
+
+function method({ model, family, setting }) {
+  if (family === 'Relay 8C') return ['Haem.io specialist', 'Relay 8C scored each image on its own and flagged cells with a score of at least 0.50. It found two blasts that OpenMorph missed and missed two that OpenMorph found.'];
+  if (family) return ['Haem.io specialist · ' + setting,
+    `We kept every OpenMorph alert. When Relay 8C alone flagged a cell, ${family} checked it before adding an alert. ${readers[family]} ${thresholds[setting]}`];
   if (model.endsWith(' [schema-v1]')) return ['Generalist · OpenRouter', 'The model saw one image and a fixed list of choices. We requested low reasoning effort and one answer letter in a structured response, with a 1,536-token limit. We kept the first valid answer and retried temporary service failures.'];
   if (methods[model]) return methods[model];
   return model.includes('/')
@@ -76,7 +91,7 @@ export default function Leaderboard({ results }) {
   const blast = key === 'blast';
   const rows = results.filter(row => row.task === key).sort((a, b) => score(b) - score(a));
   const selected = rows.find(row => row.model === name) || rows[0];
-  const [type, text] = method(selected.model);
+  const [type, text] = method(selected);
   const missed = task.total - selected.hits;
   const percent = (a, b) => (100 * a / b).toFixed(1) + '%';
   return (
@@ -92,7 +107,8 @@ export default function Leaderboard({ results }) {
           <h2>{task.question}</h2>
           <p>{task.note}</p>
           {blast && <p className={styles.explanation}><strong>Balanced accuracy</strong> averages two percentages, giving equal weight to finding blasts and correctly ruling them out. A model that never calls a cell a blast scores 50%.</p>}
-          <table aria-label={task.name + ' leaderboard'}>
+          {blast && <p className={styles.retest}>The 11 Haem.io results include OpenMorph (Fovea 1), Relay 8C and three settings each for Prism, Ruby and Mantle. Each setting changes how readily a model adds alerts. <a href="/filmbench-openmorph-pilot.csv" download>Download all 11 results (CSV)</a></p>}
+          <table id="scores" aria-label={task.name + ' leaderboard'}>
             <thead><tr>
               <th scope="col">Model</th>
               <th scope="col">{blast ? 'Blasts found' : key === 'focus' ? 'Matching views' : 'Correct cells'}</th>
@@ -104,7 +120,12 @@ export default function Leaderboard({ results }) {
               <tr key={row.model} data-active={selected === row}>
                 <th scope="row">
                   <button type="button" aria-pressed={selected === row} aria-controls="method"
-                    onClick={() => setName(row.model)}>{displayName(row.model)}</button>
+                    onClick={() => {
+                      setName(row.model);
+                      if (window.matchMedia('(max-width: 950px)').matches) {
+                        document.getElementById('method').focus();
+                      }
+                    }}>{displayName(row.model)}</button>
                 </th>
                 <td>{row.hits}/{task.total}</td>
                 <td>{task.total - row.hits}</td>
@@ -124,7 +145,7 @@ export default function Leaderboard({ results }) {
             <p>We tried this rule after seeing the individual results. It still needs testing on new cases.</p>
           </div>}
         </div>
-        <aside id="method" className={styles.method} aria-live="polite">
+        <aside id="method" tabIndex={-1} className={styles.method} aria-live="polite">
           <span className={styles.kicker}>{type}</span>
           <h3>{displayName(selected.model)}</h3>
           <p className={styles.summary}>{blast
@@ -139,7 +160,8 @@ export default function Leaderboard({ results }) {
           <p>{text}</p>
           {blast && selected.model !== combined && <p>{type.startsWith('Generalist')
             ? 'For each 368 × 368 pixel image we asked “Is the central target a blast?” The two choices were “Blast” and “Not a blast”. We scored these answers separately from the eight cell types.'
-            : 'OpenMorph used the same images resized to 128 × 128 pixels. It classified each cell directly as a blast or a non-blast.'}</p>}
+            : 'All Haem.io specialists used the same cell images resized to 128 × 128 pixels.'}</p>}
+          <a className={styles.back} href="#scores">Back to results ↑</a>
         </aside>
       </div>
     </>
